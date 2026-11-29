@@ -1,0 +1,37 @@
+# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
+
+pkgname=antigravity-cli
+pkgver=1.5.20
+_build=6722198040346624
+pkgrel=1
+pkgdesc="Google's agentic development platform (CLI companion)"
+arch=(x86_64 aarch64)
+url="https://antigravity.google/product/antigravity-cli"
+license=(LicenseRef-Google-Antigravity)
+provides=(agy)
+conflicts=(agy)
+depends=(glibc)
+optdepends=('antigravity: to authenticate and share session state from the desktop application')
+options=(!strip !debug)
+install=antigravity-cli.install
+source=(LICENSE)
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-x64/cli_linux_x64.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-arm/cli_linux_arm64.tar.gz")
+sha256sums=('7bcdb3cf53451b33c75e04f1f0e623e8aa8b7943a72f54f4781a7ad545a7d1ce')
+sha256sums_x86_64=('7a29d559fed896471a846e067023eee84e4bed60654f1dd0c9e00f70671565eb')
+sha256sums_aarch64=('561694715657ff8d3e790fd723de0a5e8be624e95f8b839f171cbafdf334ab9b')
+
+package() {
+    install -Dm755 antigravity "${pkgdir}/usr/lib/${pkgname}/agy"
+
+    # Updates are handled by pacman; the binary cannot replace itself in /usr anyway.
+    install -d "${pkgdir}/usr/bin"
+    cat >"${pkgdir}/usr/bin/agy" <<EOF
+#!/bin/sh
+export AGY_CLI_DISABLE_AUTO_UPDATE=1
+exec /usr/lib/${pkgname}/agy "\$@"
+EOF
+    chmod 755 "${pkgdir}/usr/bin/agy"
+
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+}

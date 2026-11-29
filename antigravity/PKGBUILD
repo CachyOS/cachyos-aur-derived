@@ -1,0 +1,57 @@
+# Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
+
+pkgname=antigravity
+pkgver=2.36.0
+_build=5596661662220288
+pkgrel=1
+pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform'
+arch=(aarch64 x86_64)
+url=https://antigravity.google/product/antigravity-2
+license=(LicenseRef-Google-Antigravity)
+depends=(alsa-lib
+         at-spi2-core
+         cairo
+         dbus
+         expat
+         glib2
+         glibc
+         gtk3
+         libcups
+         libgcc
+         libx11
+         libxcb
+         libxcomposite
+         libxdamage
+         libxext
+         libxfixes
+         libxkbcommon
+         libxrandr
+         mesa
+         nspr
+         nss
+         pango
+         systemd-libs)
+options=(!strip !debug)
+source=(antigravity.desktop
+        antigravity.png)
+source_x86_64=(Antigravity-$pkgver-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-x64/Antigravity.tar.gz)
+source_aarch64=(Antigravity-$pkgver-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-arm/Antigravity.tar.gz)
+b2sums=('ee293892bf77356bd61729e0f91f750869967908d04b1c4b6af6ca252727dbeb00d08e43875a93d0bef07db15f06c4c7987afa225dabd905be1ab7bbfb4001ac'
+        '772849ebf4574dccc7d2fc30751baed10b4a5d4091c524f3d69938192387693501c0c54ea5b43fa2ed382f70ecdff369a4c65ce3d0f778c68712fa0c2b5e84b8')
+b2sums_aarch64=('54e8d538f584a9b6559b9e1d1e02a9d1ceb7b564e6253494dc4c9f53c4ca2712ce621e291c2d7f5cdbab8ad751dea0544723383d275b67c494c28c5a1abd684b')
+b2sums_x86_64=('544f78644e06dc18b67cd975baf47e6b020b1335cb76aa37146357c25ce0fc110ba5823b526cde55d1c9dcacdf7f97d6e3dee733807e29104dd07abb737cfb04')
+
+package() {
+    install -d "$pkgdir/opt"
+    cp -a Antigravity-*/ "$pkgdir/opt/Antigravity"
+
+    install -d "$pkgdir/usr/bin"
+    ln -s /opt/Antigravity/antigravity "$pkgdir/usr/bin/$pkgname"
+
+    install -d "$pkgdir/usr/share/licenses/$pkgname"
+    ln -s /opt/Antigravity/LICENSE.electron.txt -t "$pkgdir/usr/share/licenses/$pkgname"
+    ln -s /opt/Antigravity/LICENSES.chromium.html -t "$pkgdir/usr/share/licenses/$pkgname"
+
+    install -Dm644 $pkgname.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 $pkgname.png -t "$pkgdir/usr/share/icons/hicolor/512x512/apps"
+}
