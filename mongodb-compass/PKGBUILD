@@ -2,8 +2,8 @@
 _target='compass'
 _edition=''
 pkgname="mongodb-$_target"
-pkgver=1.53.3
-pkgrel=2
+pkgver=1.53.4
+pkgrel=1
 pkgdesc='The official GUI for MongoDB'
 arch=('x86_64' 'armv7h' 'aarch64')
 url='https://www.mongodb.com/products/compass'
@@ -19,7 +19,7 @@ source=(
 	'disable-update-checks.diff'
 	'update-dependencies.diff'
 )
-b2sums=('265e5fcf3a14f0f89aba79862e6097cbc5bcd2b78fa9d0507dfeb08b4e6ea2b4fdcc913df682a80b86094ebb5cf3d30d23b2b7aace09b6d72b8e94a10c0ed75b'
+b2sums=('06fada8dd6fd3d0ce0be5f4ca137a794d3e83ce61c566068c322c582f81b84e4e053ac6fbad3c44a2603cb5a833200b0e763697a6d3c362f0f1695ca421dc233'
         'f6b29b3fbe7f2b35fa9c855716447cc60f914820eb79aeecd82b743e0f364bf0b7619dd7fad48bc899ee79221e9fefdd47a63286ebc84097a9d91c445ce81bfd'
         '925dbea3aa18e5ac3529276f0c5d4c42d7ae5cb81cc9e5df3b411af751b8314e9a20bd0c5c7af144d2cdd11a26634a11aa7c064545d96003566640f5005375df'
         '2abf7d270582feb99bfee914928cdf9dbae18b11edd787dd906d36f43d9e6752720636b4dab82149aaf55f021acb90768e853ceaed140cd321f85b65685fcdb2'
