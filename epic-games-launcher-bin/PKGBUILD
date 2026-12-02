@@ -80,8 +80,7 @@ EOF
     "${pkgdir}/usr/share/icons/hicolor/32x32/apps/EpicGamesLauncher.png"
   install -Dm644 usr/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png \
     "${pkgdir}/usr/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png"
-  # Upstream ships this 256px icon in the 512px 256x256@2 directory.
-  install -Dm644 usr/share/icons/hicolor/256x256@2/apps/EpicGamesLauncher.png \
+  install -Dm644 usr/share/icons/hicolor/256x256/apps/EpicGamesLauncher.png \
     "${pkgdir}/usr/share/icons/hicolor/256x256/apps/EpicGamesLauncher.png"
 
   install -Dm644 usr/lib/epic-games-launcher/resources/ThirdPartyNotices.txt \
