@@ -5,8 +5,8 @@
 # shellcheck shell=bash disable=SC2034,SC2164
 
 pkgname=proton-pass
-pkgver=1.44.1
-pkgrel=2
+pkgver=1.45.0
+pkgrel=1
 pkgdesc="Open-source and secure identity manager"
 arch=('aarch64' 'x86_64')
 url="https://proton.me/pass"
@@ -16,7 +16,7 @@ makedepends=('go-yq' 'nodejs' 'pnpm' 'rust')
 conflicts=('proton-pass-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ProtonMail/WebClients/archive/refs/tags/${pkgname}@${pkgver}.tar.gz"
         "proton-pass.desktop")
-sha256sums=('5ae13994a53f97741a709fbc719607f95586bcf74ba27e5e096427794cb24ab6'
+sha256sums=('9f3ec4236f60bdd5e833250a86b5d12d5694c20cce1dc33d34b4756cfb98b758'
             '1c5c6373a3e3be71e34e42fa6c7486601f04a645763496c5a808bc843456e0fc')
 
 prepare() {
