@@ -1,4 +1,0 @@
-[f3]
-source = "git"
-git = "https://github.com/AltraMayor/f3.git"
-prefix = "v"
