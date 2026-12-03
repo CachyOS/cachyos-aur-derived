@@ -1,0 +1,4 @@
+[aqueous]
+source = "git"
+git = "https://github.com/Seafoam-Labs/Aqueous.git"
+prefix = "v"
