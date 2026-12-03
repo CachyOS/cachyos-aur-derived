@@ -51,9 +51,9 @@
 +      throw packagedError
 +    }
 +
+     getFirstRunSetupGate().refuseReinstallAfterReady(backend, bootstrapRepairRequested)
      rememberLog('[bootstrap] no Hermes install found; starting first-launch bootstrap')
  
-     if (await handOffWindowsBootstrapRecovery('bootstrap-needed')) {
 @@ -17232,14 +17258,24 @@
  
  ipcMain.handle(
