@@ -1,0 +1,10 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!LICENSE
+!optax.diff
+!PKGBUILD
+!.SRCINFO
