@@ -1,5 +1,8 @@
 [ungoogled-chromium-bin]
-source = "git"
-git = "https://github.com/ungoogled-software/ungoogled-chromium-archlinux.git"
+# Use releases, not tags: tags are pushed before the binary package is
+# attached to the release, so a tag alone does not mean a download exists.
+source = "github"
+github = "ungoogled-software/ungoogled-chromium-archlinux"
+use_latest_release = true
 from_pattern = '([\d.]+)-\d+'
 to_pattern = '\1'
