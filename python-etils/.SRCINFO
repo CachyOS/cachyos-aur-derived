@@ -1,0 +1,26 @@
+pkgbase = python-etils
+	pkgdesc = Collection of common python utils
+	pkgver = 1.15.0
+	pkgrel = 1
+	url = https://github.com/google/etils
+	arch = any
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-flit-core
+	makedepends = python-wheel
+	depends = python
+	optdepends = python-numpy: for etils.array_types, etils.ecolab, etils.enp
+	optdepends = ipython: for etils.ecolab
+	optdepends = python-importlib_resources: for epath
+	optdepends = python-zipp: for etils.epath
+	optdepends = python-typing_extensions: for etils.epy
+	optdepends = python-absl: for etils.etqdm
+	optdepends = python-tqdm: for etils.etqdm
+	optdepends = python-dm-tree: for etils.etree.tree
+	optdepends = python-jax: for etils.etree.jax
+	optdepends = python-tensorflow: for etils.etree.nest
+	source = etils-1.15.0.tar.gz::https://github.com/google/etils/archive/v1.15.0.tar.gz
+	sha512sums = d47fe3abaeee2d15db4183843b7adad5e48c7b69e6da357cd95ca3834d73781c665c535abdc1ffd0f5105a6872acb0f22f40717919568b1fd29f221950863383
+
+pkgname = python-etils
