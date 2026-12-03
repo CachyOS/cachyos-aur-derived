@@ -1,0 +1,5 @@
+[python-aiohttp-apispec]
+# The AUR package tracks the 3.x pre-releases.
+source = "pypi"
+pypi = "aiohttp-apispec"
+use_pre_release = true
