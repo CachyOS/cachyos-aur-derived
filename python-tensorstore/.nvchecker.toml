@@ -1,0 +1,3 @@
+[python-tensorstore]
+source = "pypi"
+pypi = "tensorstore"

@@ -1,0 +1,13 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!grpc-openssl4.patch
+!LICENSE
+!PKGBUILD
+!.SRCINFO
+!system-abseil.patch
+!system-libs.patch
+!system-python-libs.patch
