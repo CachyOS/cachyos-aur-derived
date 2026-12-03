@@ -1,0 +1,3 @@
+[limine-snapper-sync]
+source = "git"
+git = "https://gitlab.com/Zesko/limine-snapper-sync.git"
