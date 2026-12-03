@@ -1,0 +1,3 @@
+[python-chex]
+source = "pypi"
+pypi = "chex"
