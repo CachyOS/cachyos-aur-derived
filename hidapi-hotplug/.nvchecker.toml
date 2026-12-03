@@ -1,0 +1,5 @@
+[hidapi-hotplug]
+source = "git"
+git = "https://gitlab.com/OpenRGBDevelopers/hidapi-hotplug.git"
+include_regex = 'hidapi-hotplug-\d+\.\d+\.\d+'
+prefix = "hidapi-hotplug-"
