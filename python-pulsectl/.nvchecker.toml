@@ -1,0 +1,3 @@
+[python-pulsectl]
+source = "pypi"
+pypi = "pulsectl"
