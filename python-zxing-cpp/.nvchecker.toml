@@ -1,0 +1,3 @@
+[python-zxing-cpp]
+source = "pypi"
+pypi = "zxing-cpp"
