@@ -1,0 +1,4 @@
+[ttf-roboto-slab]
+# Fonts are pinned to a commit of googlefonts/robotoslab, which has no tags.
+source = "manual"
+manual = "2.002"
