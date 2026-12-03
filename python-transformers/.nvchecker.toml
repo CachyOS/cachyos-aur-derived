@@ -1,0 +1,3 @@
+[python-transformers]
+source = "pypi"
+pypi = "transformers"
