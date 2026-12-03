@@ -1,0 +1,12 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!LICENSE
+!LICENSES
+!nvidia-settings-libxnvctrl_so.patch
+!PKGBUILD
+!REUSE.toml
+!.SRCINFO

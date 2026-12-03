@@ -1,0 +1,36 @@
+pkgbase = nvidia-580xx-settings
+	pkgdesc = Tool for configuring the NVIDIA graphics driver (580xx)
+	pkgver = 580.196.07
+	pkgrel = 1
+	url = https://github.com/NVIDIA/nvidia-settings
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = jansson
+	makedepends = gtk3
+	makedepends = libxv
+	makedepends = libvdpau
+	makedepends = nvidia-580xx-utils
+	makedepends = libxext
+	makedepends = vulkan-headers
+	options = staticlibs
+	source = nvidia-580xx-settings-580.196.07.tar.gz::https://github.com/NVIDIA/nvidia-settings/archive/580.196.07.tar.gz
+	source = nvidia-settings-libxnvctrl_so.patch
+	sha512sums = 37f5ecef1686de23efaa59fd35f7eac3c148f446026ee51c5577641d9b9f949f1933a4f4ca96122c262c7458939e6fa06a7d49e90dad26f11983ddd412b87aa9
+	sha512sums = 0303fe615d6ef4e14112998c531a17613b94776f9a6a027ddb81e400fddd5f2ff15583da8b8631c2306aca854edf2f54a8007eb36f1732b4c064c857aaf268ae
+
+pkgname = nvidia-580xx-settings
+	depends = jansson
+	depends = gtk3
+	depends = libxv
+	depends = libvdpau
+	depends = nvidia-utils
+	depends = libxnvctrl-580xx
+	provides = nvidia-settings
+	conflicts = nvidia-settings
+
+pkgname = libxnvctrl-580xx
+	pkgdesc = NVIDIA NV-CONTROL X extension (580xx)
+	depends = libxext
+	provides = libXNVCtrl.so
+	provides = libxnvctrl
+	conflicts = libxnvctrl
