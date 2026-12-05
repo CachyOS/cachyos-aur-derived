@@ -1,7 +1,7 @@
 # Maintainer: Sam Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-themes
-pkgver=2.4.6
+pkgver=2.4.7
 pkgrel=1
 pkgdesc='A collection of Mint themes.'
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=(
 )
 options=('!strip')
 source=("${pkgname}_${pkgver}.tar.xz::${_url}/${pkgname}_${pkgver}.tar.xz")
-sha256sums=('1cd22989da635284a49c18a539041a486e8e37f3320f74d003fa2f8d957d158c')
+sha256sums=('65205a378366d11fc2f944de2b058c4330742885089f46074f2b2e31276cc0d3')
 
 build() {
     cd "$pkgname"
