@@ -10,10 +10,10 @@ _pkgfixver=$pkgver
 _pkgfixvercli=11.7.4
 _pkgrelcli=2
 
-_commit='f94121cf99a4b1e10eb5ccd83098a08ba029c40e'
-_commitcli='1ce8a93aeeae71244ecec6d257daae5eea3f3fc4'
-sha256sums=('bb89537abb93b7a8d474c21ba09159b1d57d0cfe20b8173529f4e0f288a22ad5'
-            'e826479979fcc7818385bb146eb1e9f946bb5543489d9a2b671a2ce45ca31a8d')
+_commit='333df5e51977ebd231319a35b49361f45b8cb308'
+_commitcli='424b2affeb18006f8be2918e7d036ab8d5733f05'
+sha256sums=('13a8a3569d726fd12548f15dc2e266afa5b3851d7f6fe70888e00bc1b7f2a4d1'
+            '04b142ba8332f5c60d52fe97099adf2e6e18d8521c514943490e818a058737ce')
 
 pkgdesc="A Gtk frontend, Package Manager based on libalpm with AUR and Appstream support"
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
