@@ -7,8 +7,8 @@ pkgname=pamac-aur
 pkgver=12.0.0
 pkgrel=1
 _pkgfixver=$pkgver
-_pkgfixvercli=11.7.4
-_pkgrelcli=2
+_pkgfixvercli=12.0.0
+_pkgrelcli=1
 
 _commit='333df5e51977ebd231319a35b49361f45b8cb308'
 _commitcli='424b2affeb18006f8be2918e7d036ab8d5733f05'
