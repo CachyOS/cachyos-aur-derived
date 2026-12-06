@@ -1,6 +1,6 @@
 pkgbase = mint-themes
 	pkgdesc = A collection of Mint themes.
-	pkgver = 2.4.7
+	pkgver = 2.4.8
 	pkgrel = 1
 	url = https://github.com/linuxmint/mint-themes
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = mint-themes
 	optdepends = mint-x-icons
 	optdepends = mint-y-icons
 	options = !strip
-	source = mint-themes_2.4.7.tar.xz::http://packages.linuxmint.com/pool/main/m/mint-themes/mint-themes_2.4.7.tar.xz
-	sha256sums = 65205a378366d11fc2f944de2b058c4330742885089f46074f2b2e31276cc0d3
+	source = mint-themes_2.4.8.tar.xz::http://packages.linuxmint.com/pool/main/m/mint-themes/mint-themes_2.4.8.tar.xz
+	sha256sums = 6a6682f690ac60d97f165183dea81b2252a13217d9f6a7e580620a9809b610e8
 
 pkgname = mint-themes
