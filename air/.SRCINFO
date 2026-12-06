@@ -1,7 +1,7 @@
 pkgbase = air
 	pkgdesc = Live reload for Go apps
-	pkgver = 1.67.4
-	pkgrel = 2
+	pkgver = 1.67.5
+	pkgrel = 1
 	url = https://github.com/air-verse/air
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -9,7 +9,7 @@ pkgbase = air
 	depends = glibc
 	depends = go
 	options = !lto
-	source = air::git+https://github.com/air-verse/air.git#tag=v1.67.4
-	b2sums = 4a0f94235504732b2e694c34c33e6c032e6a9d0f568073df86e23e754cc8e298fb1edfc4417eebd4d65b77e621ff120e408016a366fb79cb98d3ae343cd8e9ee
+	source = air::git+https://github.com/air-verse/air.git#tag=v1.67.5
+	b2sums = 7296724f5212d0596c7562841e78a177eb4a3f69e367c1fd6aad5bc709743ae372034686dea608b564dad4d4d267cb6cc8ea2b129b921ad4835c6768bbac73a1
 
 pkgname = air
