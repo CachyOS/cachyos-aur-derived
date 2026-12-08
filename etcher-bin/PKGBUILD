@@ -3,7 +3,7 @@
 # Contributor: Andrew Stubbs <andrew dot stubbs at gmail dot com>
 
 pkgname=etcher-bin
-pkgver=2.1.10
+pkgver=2.1.12
 pkgrel=1
 pkgdesc="Flash OS images to SD cards & USB drives, safely and easily"
 arch=("x86_64")
@@ -20,7 +20,7 @@ source=("https://github.com/balena-io/${pkgname%-bin}/releases/download/v${pkgve
 
 options=("!strip")
 
-sha256sums=('d08e326e99c8ca6458c9597ec8b72624d588b48beaa94e48c253d22b749c1e89'
+sha256sums=('1210dd4c708746e1760575f0c65cfa600bc435a759471165eda8c36e308b4629'
             'f6471982ba3c921253a817b78b36ff93e88fc8648836a56cd76d85e3544f49fd')
 
 build() {
