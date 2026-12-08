@@ -4,7 +4,7 @@
 # Contributor: brody <archfan@brodix.de>
 
 pkgname=netbird
-pkgver=0.84.1
+pkgver=0.85.0
 pkgrel=1
 pkgdesc='WireGuard-based overlay network: client'
 url='https://github.com/netbirdio/netbird'
@@ -16,7 +16,7 @@ optdepends=('resolvconf: Private DNS')
 replaces=(wiretrustee)
 install=netbird.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/netbirdio/netbird/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('57edadc2f5f05cf906bb2a8630ee04f5a59d918bd6ae73dde1f4e16fd4db8ff1')
+sha256sums=('3ba36721ce69ccba261ee0b977eb75e75536328dbfdf2d58c1cc8b1ecc7575f9')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
