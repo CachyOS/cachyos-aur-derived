@@ -1,5 +1,5 @@
 pkgbase = shelly
-	pkgver = 3.4.2
+	pkgver = 3.4.3
 	pkgrel = 1
 	url = https://github.com/Seafoam-Labs/Shelly-ALPM
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = shelly
 	makedepends = go-md2man
 	makedepends = binutils
 	makedepends = pacman
-	source = shelly-3.4.2.tar.gz::https://github.com/Seafoam-Labs/Shelly-ALPM/archive/v3.4.2.tar.gz
+	source = shelly-3.4.3.tar.gz::https://github.com/Seafoam-Labs/Shelly-ALPM/archive/v3.4.3.tar.gz
 	source = shellybuild.conf
 	source = com.shellyorg.shelly.desktop
 	source = com.shellyorg.shelly-notifications.desktop
 	source = shelly-flatpak-integrate
 	source = com.shellyorg.shelly.policy
-	sha256sums = 824e923a96e0d78a245bbe7df35bb5c4fc96329384aafa084285f7cfd214b94c
+	sha256sums = 525932a633cb296f5d24ca47cef22f2587a2a7dcd1d5c50c2567ab5e67177117
 	sha256sums = 4126da205e91a3ba3b15453c2aeade92f67e16e3386a52aae32fbd3f2e4af9cc
 	sha256sums = 4b7cb0e42eb322de9eb616d22ca05823f91d178db5b8b67497d497ed495aca9c
 	sha256sums = cf0dc0a6d1865b9010054b36941e7bf4d445c3e7549219889f07ab08283c5c0f
@@ -57,7 +57,7 @@ pkgname = shelly
 	optdepends = fwupd: Firmware page for device firmware updates
 	optdepends = util-linux: isolate fresh-root provisioning for --isolated builds
 	optdepends = fuse2: run AppImages that require FUSE 2
-	provides = shelly-tui=3.4.2
+	provides = shelly-tui=3.4.3
 	conflicts = shelly-git
 	conflicts = shelly-bin
 	conflicts = shelly-tui
@@ -66,7 +66,7 @@ pkgname = shelly
 
 pkgname = shelly-flatpak-backend
 	pkgdesc = Optional native Flatpak backend for Shelly
-	depends = shelly=3.4.2
+	depends = shelly=3.4.3
 	depends = flatpak
 	conflicts = shelly-flatpak-backend-git
 	conflicts = shelly-flatpak-backend-bin
