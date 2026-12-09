@@ -1,8 +1,8 @@
 # Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
 
 pkgname=antigravity-cli
-pkgver=1.5.25
-_build=4542227695927296
+pkgver=1.5.26
+_build=5842117080252416
 pkgrel=1
 pkgdesc="Google's agentic development platform (CLI companion)"
 arch=(x86_64 aarch64)
@@ -18,8 +18,8 @@ source=(LICENSE)
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-x64/cli_linux_x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-arm/cli_linux_arm64.tar.gz")
 sha256sums=('7bcdb3cf53451b33c75e04f1f0e623e8aa8b7943a72f54f4781a7ad545a7d1ce')
-sha256sums_x86_64=('1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210')
-sha256sums_aarch64=('b0b2245872d8d1663d62567ecb8c58138c92597aca8ebaabcdfa30b03bfb9115')
+sha256sums_x86_64=('d89c1b6bdb55695f108265deb7c524cf1a2d93a3d325d23376b0c53c385f90b0')
+sha256sums_aarch64=('75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6')
 
 package() {
     install -Dm755 antigravity "${pkgdir}/usr/lib/${pkgname}/agy"
