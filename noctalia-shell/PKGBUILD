@@ -1,7 +1,7 @@
 # Maintainer: Kevin <github@kev314.dev>
 # Co-Maintainer: Lysec <itslysec@gmail.com>
 pkgname=noctalia-shell
-pkgver=5.6.0
+pkgver=5.7.0
 pkgrel=1
 pkgdesc="A sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell."
 arch=('any')
@@ -25,7 +25,7 @@ optdepends=(
 )
 conflicts=('noctalia-shell-git')
 source=("git+$url.git#tag=v$pkgver")
-sha256sums=('13d4dce1adecf523a4b4f40beaff02d6e4a95001bb9957c1a88aa44e5c51d63a')
+sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956')
 
 package() {
   cd "$srcdir/noctalia"

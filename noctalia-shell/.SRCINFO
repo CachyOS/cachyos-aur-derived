@@ -1,6 +1,6 @@
 pkgbase = noctalia-shell
 	pkgdesc = A sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell.
-	pkgver = 5.6.0
+	pkgver = 5.7.0
 	pkgrel = 1
 	url = https://github.com/noctalia-dev/noctalia
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = noctalia-shell
 	optdepends = power-profiles-daemon: For power profile management
 	optdepends = ddcutil: For external display brightness control
 	conflicts = noctalia-shell-git
-	source = git+https://github.com/noctalia-dev/noctalia.git#tag=v5.6.0
-	sha256sums = 13d4dce1adecf523a4b4f40beaff02d6e4a95001bb9957c1a88aa44e5c51d63a
+	source = git+https://github.com/noctalia-dev/noctalia.git#tag=v5.7.0
+	sha256sums = 8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956
 
 pkgname = noctalia-shell
