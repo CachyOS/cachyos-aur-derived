@@ -1,6 +1,6 @@
 pkgbase = sysd-manager
 	pkgdesc = A user-friendly GUI to manage systemd units
-	pkgver = 2.27.1
+	pkgver = 2.27.3
 	pkgrel = 1
 	url = https://github.com/plrigaux/sysd-manager
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = sysd-manager
 	depends = systemd-libs
 	depends = gtksourceview5
 	depends = gettext
-	source = sysd-manager-2.27.1.tar.gz::https://github.com/plrigaux/sysd-manager/archive/refs/tags/v2.27.1.tar.gz
-	sha256sums = 02f5f57109e0c9bd7dde0109887fadd568e91bbec74ebb9ba056ac4122ec1e28
+	source = sysd-manager-2.27.3.tar.gz::https://github.com/plrigaux/sysd-manager/archive/refs/tags/v2.27.3.tar.gz
+	sha256sums = c6190a945474afca57ddea105a6562651499dc57197e6fc0eb409f6e3aa8d431
 
 pkgname = sysd-manager
