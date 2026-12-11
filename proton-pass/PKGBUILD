@@ -35,7 +35,7 @@ prepare() {
     sed -i '/test-api/d' packages/{components,features,payments,payments-hooks,shared}/package.json
     sed -i '/eslint-config-proton/d' applications/pass/package.json applications/pass-desktop/package.json \
         packages/{account,app-context,atoms,chargebee,colors,components,features,hooks,i18n,icons}/package.json \
-        packages/{jest-env,key-transparency,metrics,pack,pass,payments,polyfill,react-polymorphic-types}/package.json \
+        packages/{key-transparency,metrics,pack,pass,payments,polyfill,react-polymorphic-types}/package.json \
         packages/{react-redux-store,recovery-kit,redux-shared-store,redux-shared-store-types,redux-utilities}/package.json \
         packages/{shared,sieve,types,unleash,utils}/package.json
     sed -i '/prettier-config-proton/d' applications/pass-desktop/package.json packages/pass/package.json
@@ -87,15 +87,15 @@ build() {
         --workspace-packages 'packages/app-context'
         --workspace-packages 'packages/atoms'
         --workspace-packages 'packages/chargebee'
+        --workspace-packages 'packages/charts'
         --workspace-packages 'packages/colors'
         --workspace-packages 'packages/components'
+        --workspace-packages 'packages/desktop'
         --workspace-packages 'packages/features'
         --workspace-packages 'packages/global-types'
         --workspace-packages 'packages/hooks'
         --workspace-packages 'packages/i18n'
         --workspace-packages 'packages/icons'
-        --workspace-packages 'packages/jest-env'
-        --workspace-packages 'packages/jest-swc-preset'
         --workspace-packages 'packages/key-transparency'
         --workspace-packages 'packages/metrics'
         --workspace-packages 'packages/pack'
@@ -112,6 +112,7 @@ build() {
         --workspace-packages 'packages/shared'
         --workspace-packages 'packages/sieve'
         --workspace-packages 'packages/styles'
+        --workspace-packages 'packages/theme'
         --workspace-packages 'packages/types'
         --workspace-packages 'packages/unleash'
         --workspace-packages 'packages/utils'
