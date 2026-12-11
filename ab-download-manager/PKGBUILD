@@ -2,7 +2,7 @@
 
 _pkgbase=ab-download-manager
 pkgname="$_pkgbase"
-pkgver=1.11.4
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="A Download Manager that speeds up your downloads"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
     "$_pkgbase::git+https://github.com/amir1376/ab-download-manager.git#tag=v$pkgver"
     'abdownloadmanager.desktop'
 )
-sha256sums=('0b45896e1fdc13ec4bbbb18ba745e60e20a7ae55c2bf32eac017e3653d0945a1'
+sha256sums=('f0ea283092290bfebd9ec7c8e463826b03fee535dbeb5354048a1addf649ded9'
             'd194cf142921d78c8a2a8c6c2b3a8b41bf2545eb2c7147a8f866946528227031')
 
 build() {
