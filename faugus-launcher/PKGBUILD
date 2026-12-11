@@ -1,7 +1,7 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
-pkgver=2.6.3
+pkgver=2.6.4
 pkgrel=1
 pkgdesc="A simple and lightweight app for running Windows games using UMU-Launcher"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'python-dbus' 'icoextract' 'gtk4' 'libadwaita' 'libmanette')
 makedepends=('meson')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Faugus/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('43c2f3255db3dd2fba9bb646c682ce4e3e26c0c43a4752bba84fd2d9e20d352f')
+sha256sums=('fa05809a88d9770bb6687d81f2873dcd9d10755ae9346f2ba29df0c48bd67c8a')
 
 build() {
     cd "${pkgname}-${pkgver}"
