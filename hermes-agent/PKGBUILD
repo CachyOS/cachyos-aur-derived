@@ -12,7 +12,7 @@ _optname=hermes-agent              # fixed install dir (pkgname-independent, mat
 _pyver=3.14                        # Arch's python minor; keep depends=() in step
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops when it moves
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
-pkgver=1.0.0
+pkgver=1.0.2
 _pkgver_tag=v${pkgver}
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 pkgrel=1
@@ -45,7 +45,7 @@ source=(
   'system-tools.py'
   'hermes_agent_env.py'
 )
-sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
+sha256sums=('59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
