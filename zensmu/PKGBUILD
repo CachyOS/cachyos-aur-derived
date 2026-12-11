@@ -1,0 +1,104 @@
+# Maintainer: Braulio Oliveira <brauliobo@gmail.com>
+
+pkgname=zensmu
+pkgver=0.13.1
+pkgrel=1
+_smuver=0.4.2
+pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
+arch=('x86_64')
+url="https://github.com/brauliobo/zensmu"
+license=('MIT' 'GPL-2.0-only')
+depends=(
+    'polkit'
+    'libgcc'
+    'hicolor-icon-theme'
+    'glibc'
+)
+makedepends=('cargo')
+optdepends=(
+    'dkms: automatically build and install bundled ryzen_smu kernel driver on package install/upgrade'
+    'ryzen_smu-dkms-git: standalone AUR DKMS package for ryzen_smu (auto-detected and left untouched if installed)'
+    'libglvnd: OpenGL support for zensmu-gui'
+    'libxkbcommon: keyboard support for zensmu-gui'
+    'wayland: Wayland windowing for zensmu-gui'
+    'libx11: X11 windowing for zensmu-gui'
+    'libxcursor: X11 cursor support for zensmu-gui'
+    'libxkbcommon-x11: X11 keyboard support for zensmu-gui'
+)
+conflicts=('zensmu-bin' 'zensmu-git')
+install=zensmu.install
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+        "ryzen-smu-dkms-src-${_smuver}.tar.gz::https://github.com/brauliobo/ryzen_smu/releases/download/v${_smuver}/ryzen-smu-dkms-src-${_smuver}.tar.gz")
+# The DKMS tarball has no top-level directory; extract it in prepare()
+noextract=("ryzen-smu-dkms-src-${_smuver}.tar.gz")
+sha256sums=('ece8d4d3d3b17b104ceab14888ca21ddbea907468cf4bad19d81ac3c6b9c8f71'
+            '45b989eac1430e679ab3e0e21a6d1d3423016878059fb7ed5f86e555b04981df')
+
+prepare() {
+    mkdir -p ryzen_smu-dkms
+    bsdtar -xf "ryzen-smu-dkms-src-${_smuver}.tar.gz" -C ryzen_smu-dkms
+
+    cd "${pkgname}-${pkgver}"
+    # Make sure the bundled DKMS sources match the version pinned by upstream
+    grep -q "^RYZEN_SMU_VERSION=\"${_smuver}\"" packaging/ryzen_smu.lock
+
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release --workspace
+}
+
+check() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo test --frozen --release --workspace
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+
+    # Binaries
+    install -Dm755 target/release/zensmu -t "${pkgdir}/usr/bin"
+    install -Dm755 target/release/zensmu-gui -t "${pkgdir}/usr/bin"
+
+    # systemd units & suspend/hibernate resume hook
+    install -Dm644 packaging/systemd/zensmu-{apply,enforce}.service -t "${pkgdir}/usr/lib/systemd/system"
+    install -Dm644 packaging/systemd/zensmu-{record,exporter}.service -t "${pkgdir}/usr/lib/systemd/user"
+    install -Dm755 packaging/systemd/zensmu-resume -t "${pkgdir}/usr/lib/systemd/system-sleep"
+
+    # PolicyKit policy for unprivileged zensmu-gui -> pkexec /usr/bin/zensmu elevation
+    install -Dm644 packaging/polkit/org.zensmu.policy -t "${pkgdir}/usr/share/polkit-1/actions"
+
+    # Desktop launcher & icon
+    install -Dm644 packaging/desktop/zensmu-gui.desktop -t "${pkgdir}/usr/share/applications"
+    install -Dm644 packaging/desktop/zensmu.svg -t "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
+
+    # Profile directory
+    install -dm755 "${pkgdir}/etc/zensmu"
+
+    # Shell completions & man page
+    local _bin="target/release/zensmu"
+    install -dm755 \
+        "${pkgdir}/usr/share/bash-completion/completions" \
+        "${pkgdir}/usr/share/zsh/site-functions" \
+        "${pkgdir}/usr/share/fish/vendor_completions.d" \
+        "${pkgdir}/usr/share/man/man1"
+    "${_bin}" completions bash > "${pkgdir}/usr/share/bash-completion/completions/zensmu"
+    "${_bin}" completions zsh  > "${pkgdir}/usr/share/zsh/site-functions/_zensmu"
+    "${_bin}" completions fish > "${pkgdir}/usr/share/fish/vendor_completions.d/zensmu.fish"
+    "${_bin}" manpage > "${pkgdir}/usr/share/man/man1/zensmu.1"
+
+    # Bundled ryzen_smu DKMS sources (synced/removed by zensmu.install via `zensmu driver`)
+    install -Dm644 "${srcdir}"/ryzen_smu-dkms/* -t "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms"
+
+    # Documentation & licenses
+    install -Dm644 README.md -t "${pkgdir}/usr/share/doc/${pkgname}"
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+    install -Dm644 "${srcdir}/ryzen_smu-dkms/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.ryzen_smu"
+}

@@ -1,0 +1,22 @@
+_zensmu_post_sync() {
+    if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
+    if [[ -x /usr/bin/zensmu ]]; then
+        /usr/bin/zensmu driver sync --hook || true
+    fi
+}
+
+post_install() {
+    _zensmu_post_sync
+}
+
+post_upgrade() {
+    _zensmu_post_sync
+}
+
+pre_remove() {
+    if [[ -x /usr/bin/zensmu ]]; then
+        /usr/bin/zensmu driver uninstall --hook || true
+    fi
+}
