@@ -12,7 +12,7 @@ pkgbase = libva-intel-driver-irql
 	provides = libva-intel-driver
 	conflicts = libva-intel-driver
 	replaces = libva-driver-intel
-	source = git+https://github.com/irql-notlessorequal/intel-vaapi-driver.git#tag=0b648be50cd80e16469c135c76ff61bbd2f2d12b
-	sha256sums = 2e84201bae0ef81d126fd94032b64d4f18ad0080766ce0d38a88495196636050
+	source = git+https://github.com/irql-notlessorequal/intel-vaapi-driver.git#tag=2.4.6
+	sha256sums = bbc57bc51dd3f2a62d06641784b8c7a7ca9ec37474ea617e60addabf4cf5d1ae
 
 pkgname = libva-intel-driver-irql
