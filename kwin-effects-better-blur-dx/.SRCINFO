@@ -1,0 +1,24 @@
+pkgbase = kwin-effects-better-blur-dx
+	pkgdesc = KWin Better Blur DX effect fork with window class force blur feature (Wayland)
+	pkgver = 2.6.0
+	pkgrel = 3
+	url = https://github.com/xarblu/kwin-effects-better-blur-dx
+	install = kwin-effects-better-blur-dx.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = qt6-tools
+	makedepends = kwin
+	makedepends = vulkan-headers
+	depends = kio
+	depends = knotifications
+	depends = kcrash
+	depends = kglobalaccel
+	depends = kcmutils
+	depends = libepoxy
+	depends = kwin
+	source = kwin-effects-better-blur-dx-2.6.0.tar.gz::https://github.com/xarblu/kwin-effects-better-blur-dx/archive/refs/tags/v2.6.0.tar.gz
+	sha256sums = ab205ef7ca700cfe8cdb8201934b59a9d734ddf3a98afc5cdf65b153538fe497
+
+pkgname = kwin-effects-better-blur-dx
