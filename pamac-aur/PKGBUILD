@@ -4,7 +4,7 @@
 ENABLE_FAKE_GNOME_SOFTWARE=0
 
 pkgname=pamac-aur
-pkgver=12.0.0
+pkgver=12.0.1
 pkgrel=1
 _pkgfixver=$pkgver
 _pkgfixvercli=11.7.4
