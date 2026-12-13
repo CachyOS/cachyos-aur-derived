@@ -10,7 +10,7 @@
 : "${_commit:=019b1ba661d829e334706557a3e2bdc3d2374591}"
 
 pkgname='sunshine'
-pkgver=2026.1213.34013
+pkgver=2026.1213.143913
 pkgrel=1
 pkgdesc="Self-hosted game stream host for Moonlight"
 arch=('x86_64' 'aarch64')
@@ -87,7 +87,7 @@ provides=()
 conflicts=()
 
 source=("$pkgname::git+https://github.com/LizardByte/Sunshine.git#tag=v$pkgver")
-sha256sums=('46aa27d29099a430330cf8aa2ac7b9a3e5b25da396872c94583e1e52b490ed9a')
+sha256sums=('b79b4fffa07325f0eae4e29e5c012cce124a2d11b1c8a98f61fa9b92b54e6d57')
 
 # Options Handling
 if [[ "${_use_cuda::1}" == "d" ]] && pacman -Qi cuda &> /dev/null; then
