@@ -5,32 +5,31 @@ ENABLE_FAKE_GNOME_SOFTWARE=0
 
 pkgname=pamac-aur
 pkgver=12.0.1
-pkgrel=1
-_pkgfixver=$pkgver
-_pkgfixvercli=11.7.4
-_pkgrelcli=2
+pkgrel=2
+_pkgfixvercli=12.0.0
+_pkgrelcli=1
 
-_commit='f94121cf99a4b1e10eb5ccd83098a08ba029c40e'
-_commitcli='1ce8a93aeeae71244ecec6d257daae5eea3f3fc4'
-sha256sums=('bb89537abb93b7a8d474c21ba09159b1d57d0cfe20b8173529f4e0f288a22ad5'
-            'e826479979fcc7818385bb146eb1e9f946bb5543489d9a2b671a2ce45ca31a8d')
+sha256sums=('80c39e87b46bf032b172644e1764cbcf1379380d1b87affcc79e572c36e84589'
+            'eed4b530990460e5ee82d121a118051fef182dfef08a2f9c9e6dd06ce99f759f')
 
 pkgdesc="A Gtk frontend, Package Manager based on libalpm with AUR and Appstream support"
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/manjaro/pamac"
 _urlcli="https://github.com/manjaro/pamac-cli"
 license=('GPL-3.0-or-later')
-depends=('libnotify' 'libhandy' 'libadwaita' 'gtk4' 'desktop-file-utils' 'libpamac-aur>=11.7' 'gnutls>=3.4' 'git')
+depends=('libnotify' 'libhandy' 'libadwaita' 'gtk4' 'desktop-file-utils' 'libpamac-aur>=12.0' 'gnutls>=3.4' 'git')
 
 optdepends=('polkit-gnome: needed for authentification in Cinnamon, Gnome'
             'lxsession: needed for authentification in Xfce, LXDE etc.')
 makedepends=('gettext' 'itstool' 'vala' 'meson' 'ninja' 'gobject-introspection' 'xorgproto' 'asciidoc' 'systemd')
 conflicts=('pamac' 'pamac-tray-appindicator' 'pamac-cli')
-provides=("pamac=$_pkgfixver-$pkgrel" "pamac-cli=$_pkgfixvercli-$_pkgrelcli")
+provides=("pamac=$pkgver-$pkgrel" "pamac-cli=$_pkgfixvercli-$_pkgrelcli")
 options=(!emptydirs !strip)
 install=pamac.install
-source=("pamac-$_pkgfixver-$pkgrel.zip::$url/archive/$_commit.zip"
-        "pamac-cli-$_pkgfixvercli-$_pkgrelcli.zip::$_urlcli/archive/$_commitcli.zip")
+_srcdir="pamac-$pkgver"
+_srcdircli="pamac-cli-$_pkgfixvercli"
+source=("$_srcdir.zip::$url/archive/refs/tags/$pkgver.zip"
+        "$_srcdircli.zip::$_urlcli/archive/refs/tags/$_pkgfixvercli.zip")
 
 _define_meson=''
 if [ "${ENABLE_FAKE_GNOME_SOFTWARE}" = 1 ]; then
@@ -39,16 +38,13 @@ if [ "${ENABLE_FAKE_GNOME_SOFTWARE}" = 1 ]; then
 fi
 _define_meson+=' -Djemalloc=false'
 
-_srcdir="pamac-$_commit"
-_srcdircli="pamac-cli-$_commitcli"
-
 prepare() {
   cd "${srcdir}/${_srcdir}"
   # adjust version string
-  sed -i -e "s|\"$_pkgfixver\"|\"$pkgver-$pkgrel\"|g" src/version.vala
+  sed -i -e "s|\"$pkgver\"|\"$pkgver-$pkgrel\"|g" src/version.vala
   cd "${srcdir}/${_srcdircli}"
   # adjust version string
-  sed -i -e "s|\"$_pkgfixvercli\"|\"$_pkgfixvercli-$__pkgrelcli\"|g" src/version.vala
+  sed -i -e "s|\"$_pkgfixvercli\"|\"$_pkgfixvercli-$_pkgrelcli\"|g" src/version.vala
 }
 
 build() {
@@ -64,7 +60,6 @@ package() {
   cd "${srcdir}/${_srcdir}"
 #  DESTDIR="$pkgdir" ninja install
   meson install -C build --no-rebuild --destdir "$pkgdir"
-  cp -r "$srcdir/pamac-$_commit/data/gnome-shell/pamac-updates@manjaro.org" "$pkgdir/usr/share/gnome-shell/extensions"
   cd "${srcdir}/${_srcdircli}"
   meson install -C build --no-rebuild --destdir "$pkgdir"
 

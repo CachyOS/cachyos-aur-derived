@@ -1,7 +1,7 @@
 pkgbase = pamac-aur
 	pkgdesc = A Gtk frontend, Package Manager based on libalpm with AUR and Appstream support
 	pkgver = 12.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/manjaro/pamac
 	install = pamac.install
 	arch = i686
@@ -25,21 +25,21 @@ pkgbase = pamac-aur
 	depends = libadwaita
 	depends = gtk4
 	depends = desktop-file-utils
-	depends = libpamac-aur>=11.7
+	depends = libpamac-aur>=12.0
 	depends = gnutls>=3.4
 	depends = git
 	optdepends = polkit-gnome: needed for authentification in Cinnamon, Gnome
 	optdepends = lxsession: needed for authentification in Xfce, LXDE etc.
-	provides = pamac=12.0.1-1
-	provides = pamac-cli=11.7.4-2
+	provides = pamac=12.0.1-2
+	provides = pamac-cli=12.0.0-1
 	conflicts = pamac
 	conflicts = pamac-tray-appindicator
 	conflicts = pamac-cli
 	options = !emptydirs
 	options = !strip
-	source = pamac-12.0.1-1.zip::https://github.com/manjaro/pamac/archive/f94121cf99a4b1e10eb5ccd83098a08ba029c40e.zip
-	source = pamac-cli-11.7.4-2.zip::https://github.com/manjaro/pamac-cli/archive/1ce8a93aeeae71244ecec6d257daae5eea3f3fc4.zip
-	sha256sums = bb89537abb93b7a8d474c21ba09159b1d57d0cfe20b8173529f4e0f288a22ad5
-	sha256sums = e826479979fcc7818385bb146eb1e9f946bb5543489d9a2b671a2ce45ca31a8d
+	source = pamac-12.0.1.zip::https://github.com/manjaro/pamac/archive/refs/tags/12.0.1.zip
+	source = pamac-cli-12.0.0.zip::https://github.com/manjaro/pamac-cli/archive/refs/tags/12.0.0.zip
+	sha256sums = 80c39e87b46bf032b172644e1764cbcf1379380d1b87affcc79e572c36e84589
+	sha256sums = eed4b530990460e5ee82d121a118051fef182dfef08a2f9c9e6dd06ce99f759f
 
 pkgname = pamac-aur
