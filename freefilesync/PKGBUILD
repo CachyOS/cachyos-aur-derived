@@ -6,8 +6,8 @@
 # Maintainer: tee < teeaur at duck dot com >
 
 pkgname=freefilesync
-pkgver=14.13
-pkgrel=3
+pkgver=14.14
+pkgrel=1
 pkgdesc="Folder comparison and synchronization software"
 arch=(x86_64)
 url="https://freefilesync.org"
@@ -21,8 +21,8 @@ source=(
     FreeFileSync.desktop RealTimeSync.desktop gui.patch
 )
 noextract=("FreeFileSync_${pkgver}_Source.zip.1")
-sha256sums=('SKIP'
-            'c3c29b88fefa8043c3839de8c252e6637a64263f4d7cae4a2b2f6481883a9360'
+sha256sums=('0d091e5638d847006f7921c86066ec063af5120e515d116b71eae8a20ba73a78'
+            '0d091e5638d847006f7921c86066ec063af5120e515d116b71eae8a20ba73a78'
             'f7fc56e3107a5ae4a7fc63246451f7d481f70c85e3190139c036c6bc6eb97500'
             '049b415078c5037c82ed8316aa0d22d4629dbdff2d2b1b4df3f3554218915f33'
             '32f68e9cf3062a227933587a5b74bf3be6590238fcff63262c26f6d571a32b99')
