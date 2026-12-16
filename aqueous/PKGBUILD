@@ -2,7 +2,7 @@
 # Maintainer: Caroline Snyder <hirpeng@gmail.com>
 pkgname=aqueous
 pkgbase=aqueous
-pkgver=1.4.3
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Aqueous single-process Wayland compositor"
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ source=(
     "wlroots-0.20.2.tar.gz::https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.2/wlroots-0.20.2.tar.gz"
     "xdg-desktop-portal-wlr-0.8.4.tar.gz::https://github.com/emersion/xdg-desktop-portal-wlr/archive/refs/tags/v0.8.4.tar.gz"
 )
-sha256sums=('c446ac2590251572fb278b6a73f61c8ab5e044f637a133531f72e97a75c9e2bf'
+sha256sums=('41f52b4b7a06655da343143364fb952202c7eb9e6e35700e0856cda4d3f95258'
             '972c7ac44b17828f4702bfae7cd8347346a3fb5b2c1076cfa2c3fcedac5ec343'
             '3122966d46ab108f505525bcb2498f9121b446ee8438fbfceb73a7a1fa1ad400')
 
