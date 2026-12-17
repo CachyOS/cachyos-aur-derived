@@ -4,8 +4,8 @@
 
 _name=tokenizers
 pkgname=python-$_name
-pkgver=0.23.3
-pkgrel=3
+pkgver=1.0.0
+pkgrel=1
 pkgdesc='Fast State-of-the-Art Tokenizers optimized for Research and Production'
 arch=('x86_64' 'aarch64' 'i686')
 url="https://github.com/huggingface/tokenizers"
@@ -24,7 +24,7 @@ checkdepends=('python-pytest'
               'python-datasets')
 options=('!lto')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2a0ff80c61f263cca608264a99b43dd487a3194a362d20c31193bc083e16a46b')
+sha256sums=('5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749')
 
 prepare() {
   cd "$_name-$pkgver/bindings/python"
