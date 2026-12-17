@@ -1,12 +1,12 @@
 pkgbase = fish-autopair
 	pkgdesc = Auto-complete matching pairs in the Fish command line
 	pkgver = 2.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jorgebucaran/autopair.fish
 	arch = any
 	license = MIT
 	makedepends = git
-	depends = fish
+	depends = fish>=4.1
 	conflicts = fish-pisces
 	source = fish-autopair::git+https://github.com/jorgebucaran/autopair.fish.git#tag=2.1.0?signed
 	validpgpkeys = CA88B7CBEDCEE375F2376C53E54BA3C0E646DB30

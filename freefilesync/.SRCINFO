@@ -1,7 +1,7 @@
 pkgbase = freefilesync
 	pkgdesc = Folder comparison and synchronization software
 	pkgver = 14.14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://freefilesync.org
 	arch = x86_64
 	license = LicenseRef-FreeFileSync
@@ -16,7 +16,7 @@ pkgbase = freefilesync
 	depends = libgcc
 	depends = libstdc++
 	depends = openssl
-	depends = wxwidgets-gtk3
+	depends = wxwidgets-gtk3>=3.4
 	depends = zlib
 	noextract = FreeFileSync_14.14_Source.zip.1
 	source = FreeFileSync_14.14_Source.zip.1::https://freefilesync.org/download/FreeFileSync_14.14_Source.zip
@@ -28,6 +28,6 @@ pkgbase = freefilesync
 	sha256sums = 0d091e5638d847006f7921c86066ec063af5120e515d116b71eae8a20ba73a78
 	sha256sums = f7fc56e3107a5ae4a7fc63246451f7d481f70c85e3190139c036c6bc6eb97500
 	sha256sums = 049b415078c5037c82ed8316aa0d22d4629dbdff2d2b1b4df3f3554218915f33
-	sha256sums = 32f68e9cf3062a227933587a5b74bf3be6590238fcff63262c26f6d571a32b99
+	sha256sums = bb2b5c5a5790567f770e92a42d8c7649388f4e9be62d29facad02accb3f7e4ad
 
 pkgname = freefilesync

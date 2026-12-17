@@ -12,11 +12,11 @@ print_session_information() {
     Aqueous also supports separate layout.toml, input.toml, and rules.toml
     files and hot-reloads valid changes without restarting the compositor.
 
-    Open the standalone Aqueous Settings application from the application
-    menu or run aqueous-settings to edit your compositor configuration.
+    Aqueous uses DMS by default. You can override the system session
+    selection in ~/.config/aqueous/session.toml.
 
-    Useful commands:
-        aqueous-settings
+    To inspect your configuration, run
+        aqueous-config snapshot --shell dms
         aqueousctl windows
         aqueousctl outputs
         aqueousctl layout --output <name> --json
@@ -26,43 +26,9 @@ print_session_information() {
 
     Screen recording and sharing use the packaged Aqueous portal backend;
     xdg-desktop-portal-wlr does not need to be installed separately.
-    The source picker uses the shell selected by your Aqueous package.
     Existing user portal configs override the packaged chooser settings.
-
-    SDDM and other Wayland-capable display managers also work.
+    The DMS portal chooser and typography plugins are included.
 EOF
-
-    if [ -e /usr/lib/systemd/user/graphical-session.target.wants/aqueous-dms.service ]; then
-        cat <<'EOF'
-
-    DankMaterialShell (dms-shell) starts automatically with the Aqueous session.
-    Use DMS Settings for shell appearance. Aqueous Screen Sharing is a separate
-    plugin, enabled on first use; an intentional disable is preserved.
-    The optional greetd-dms-greeter-bin provides a display-manager frontend.
-
-    Existing user configuration is preserved. When switching shells, merge
-    the bindings from /usr/share/aqueous/wm.toml into ~/.config/aqueous/wm.toml:
-        launcher: dms ipc call spotlight toggle
-        screenshots (including direct bindings): dms screenshot region
-    Disable any manually enabled shell service or startup command so that
-    only the packaged aqueous-dms.service starts the shell.
-EOF
-    elif [ -e /usr/lib/systemd/user/graphical-session.target.wants/noctalia.service ]; then
-        cat <<'EOF'
-
-    Noctalia starts automatically with the Aqueous graphical session.
-    Existing custom Noctalia bar layouts are preserved.
-    The optional noctalia-greeter provides a display-manager frontend.
-EOF
-    fi
-
-    if command -v aqueous-welcome >/dev/null 2>&1; then
-        cat <<'EOF'
-
-    "Welcome to Aqueous" opens automatically once for new users and remains
-    available as aqueous-welcome or from the application menu.
-EOF
-    fi
 }
 
 post_install() {
@@ -79,11 +45,9 @@ post_upgrade() {
     ~/.config/aqueous are not overwritten by the session launcher. Review any
     pacnew files created for system-wide configuration before merging them.
 
-    The old DMS aqueousSettings and Noctalia aqueous/settings plugins are
-    replaced by the standalone aqueous-settings application. Remove their
-    widgets from custom bars and change old panel/IPC launch bindings to run
-    aqueous-settings. User settings and backups are kept.
-    The optional DMS aqueousSettingsAppearance typography bridge remains.
+    The standalone aqueous-settings application has been retired. Remove
+    old launcher bindings and use aqueous-config for scripted changes.
+    See /usr/share/doc/aqueous-config/HELPER.md for details.
 
     If upgrading while logged in, refresh the user-unit cache first:
         systemctl --user daemon-reload
