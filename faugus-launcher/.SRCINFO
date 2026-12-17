@@ -5,8 +5,9 @@ pkgbase = faugus-launcher
 	url = https://github.com/Faugus/faugus-launcher
 	arch = any
 	license = MIT
-	makedepends = meson
 	makedepends = gettext
+	makedepends = git
+	makedepends = meson
 	depends = python-gobject
 	depends = python-requests
 	depends = python-pillow
@@ -17,9 +18,7 @@ pkgbase = faugus-launcher
 	depends = libadwaita
 	depends = libmanette
 	depends = webkitgtk-6.0
-	provides = faugus-launcher
-	conflicts = faugus-launcher
-	source = https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.6.5.tar.gz
-	sha256sums = SKIP
+	source = git+https://github.com/Faugus/faugus-launcher.git#tag=2.6.5
+	sha256sums = 7ea46c1bc251308bf9584f15c1a4922626dcd7ea547b4754bee0fa2c4f86ad5e
 
 pkgname = faugus-launcher
