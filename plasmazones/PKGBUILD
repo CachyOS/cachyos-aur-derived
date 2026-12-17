@@ -7,7 +7,7 @@
 pkgname=plasmazones
 # pkgver/pkgrel are placeholders; CI rewrites them against the release tag
 # before publishing. See update-aur.sh in this directory.
-pkgver=3.6.2
+pkgver=3.6.4
 pkgrel=1
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma'
 arch=('x86_64')
@@ -92,7 +92,7 @@ noextract=(
 # real sha256 into that entry, and only that one, when publishing to AUR (see the
 # awk rewrite in the publish-aur job, and update-aur.sh). Keep one entry per
 # line with the release tarball's first: that rewrite relies on both.
-sha256sums=('2b6f50dd9bb6c153c2b99f9501e73dca75a0bb56d06f8fc2d7a29ee8026c7e99'
+sha256sums=('44e70e7ee217637b6f59c3bdf244711153efd143c0629c7ebaf99f2943c65916'
             '80e75cb22638cd13d7e31f6e76aa933b3f9d9170cb0168e0c31c729f943c5f1e'
             '652283ac06356237456ec07085565c4f76a5536dddd3ae42cb054541a82a6560'
             '7d74225a9b907d521118b3271a9fc96132c47c0c6b65f36accd7bc3774083acf'
