@@ -1,16 +1,18 @@
-# Maintainer: Faugus <felix.ribeiro@live.com>
+## Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
 pkgver=2.6.5
-pkgrel=1
-pkgdesc="A simple and lightweight app for running Windows games using UMU-Launcher"
+pkgrel=2
+pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
 url="https://github.com/Faugus/faugus-launcher"
 license=('MIT')
-depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'python-dbus' 'icoextract' 'gtk4' 'libadwaita' 'libmanette')
-makedepends=('meson')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Faugus/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('6f594c98f23f95166a8c1bb3c28be7908fa414daa4b2727ff05563407a1548a9')
+depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'icoextract' 'gtk4' 'libadwaita' 'libmanette' 'webkitgtk-6.0')
+makedepends=('meson' 'gettext')
+provides=('faugus-launcher')
+conflicts=('faugus-launcher')
+source=("https://github.com/Faugus/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('SKIP')
 
 build() {
     cd "${pkgname}-${pkgver}"
