@@ -1,0 +1,5 @@
+[nodecode-bin]
+source = "github"
+github = "nodecode-ai/nodecode"
+use_max_release = true
+prefix = "v"
