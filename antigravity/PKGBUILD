@@ -3,7 +3,7 @@
 pkgname=antigravity
 pkgver=2.42.0
 _build=6194469217894400
-pkgrel=1
+pkgrel=2
 pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform'
 arch=(aarch64 x86_64)
 url=https://antigravity.google/product/antigravity-2
@@ -46,7 +46,7 @@ package() {
     cp -a Antigravity-*/ "$pkgdir/opt/Antigravity"
 
     install -d "$pkgdir/usr/bin"
-    ln -s /opt/Antigravity/antigravity "$pkgdir/usr/bin/$pkgname"
+    ln -s /opt/Antigravity/antigravity-app "$pkgdir/usr/bin/$pkgname"
 
     install -d "$pkgdir/usr/share/licenses/$pkgname"
     ln -s /opt/Antigravity/LICENSE.electron.txt -t "$pkgdir/usr/share/licenses/$pkgname"
