@@ -1,7 +1,7 @@
 pkgbase = antigravity
 	pkgdesc = Google Antigravity 2.0 multi-agent orchestration platform
 	pkgver = 2.42.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://antigravity.google/product/antigravity-2
 	arch = aarch64
 	arch = x86_64
