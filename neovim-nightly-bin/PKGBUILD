@@ -7,7 +7,7 @@
 
 _pkgname=neovim
 pkgname=neovim-nightly-bin
-pkgver=0.14.0+dev+50+g851212006c
+pkgver=0.14.0+dev+63+g692c6f8ffc
 pkgrel=1
 pkgdesc='Fork of Vim aiming to improve user experience, plugins, and GUIs (nightly build)'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ esac
 source=("$_pkgname-$_date.tar.gz::https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-${architecture}.tar.gz"
 	"$pkgname-archlinux.vim"
 	"$pkgname-sysinit.vim")
-b2sums=('68168bf82c2917f96ea468b9bef1fce92a7faf884425ae70d1e2c3f6ad1601663bd88d1ff75bad1086a7b929af1e4a378bc2e6513e9e2c5c5188d71e4380be0b'
+b2sums=('c08a095f1d46214aa4c4b4ed594f580b03390ce6b81e3d23fbe5395a290920297b5dc30fb98a0008d94909c6a8c3e379143090178c958201202816baa9e3b49e'
         'd0871e240bd9c7de7d898e1fba95364f4c4a12dbb3ac40892bbf93a49eb0e8cc2c8bc1ccae9ea5b700581a185a4df56bd28427d42a7d4b288560207b3951a15d'
         '6ed647c3a4c0907a60060fa61117d484aa091c69c73dda1f0a99aa4e67870ae2092a2c1057a15ced9fc56b08374ce8a8b86dbe531df777f9ad49302c7a9d3da0')
 # The nightly asset is replaced in place every day, so it cannot be pinned. This
