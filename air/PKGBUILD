@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 # Contributor: George Rawlinson <george@rawlinson.net.nz>
 pkgname=air
-pkgver=1.67.7
+pkgver=1.68.0
 pkgrel=1
 pkgdesc="Live reload for Go apps"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(glibc go)
 makedepends=(git)
 options=('!lto')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-b2sums=('5d3198271579d7d261f6104052f3b8a1e14f50e0294856a19f83b7124f9b83caf60dda194f47114f7e85a4d0584fa8e24799c280564f291df37d156a18b96769')
+b2sums=('6438476d45ed110a50362145116aa1bcba40205b883759949329dff8d8c99c0dab6612d7165df80f84eba7dba6dc1399c92a6bb4d6c1583a2a4ac9ecd841ba40')
 
 pkgver() {
   cd "${pkgname}"
