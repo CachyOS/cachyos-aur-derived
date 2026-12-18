@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu
-pkgver=0.13.4
+pkgver=0.13.9
 pkgrel=1
 _smuver=0.4.2
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
@@ -31,7 +31,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "ryzen-smu-dkms-src-${_smuver}.tar.gz::https://github.com/brauliobo/ryzen_smu/releases/download/v${_smuver}/ryzen-smu-dkms-src-${_smuver}.tar.gz")
 # The DKMS tarball has no top-level directory; extract it in prepare()
 noextract=("ryzen-smu-dkms-src-${_smuver}.tar.gz")
-sha256sums=('5796ec3abb7058626297545b243c2961fb89976f0f48f4782ecec5c84640c201'
+sha256sums=('0d8660de1f22b2102fcf3bc66ad86ec6c3af07ba8965fb7b2c0bd88b7ce3363c'
             '45b989eac1430e679ab3e0e21a6d1d3423016878059fb7ed5f86e555b04981df')
 
 prepare() {
