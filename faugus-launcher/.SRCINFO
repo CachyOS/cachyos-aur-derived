@@ -1,7 +1,7 @@
 pkgbase = faugus-launcher
 	pkgdesc = A lightweight and minimalist game launcher
-	pkgver = 2.6.5
-	pkgrel = 2
+	pkgver = 2.6.6
+	pkgrel = 1
 	url = https://github.com/Faugus/faugus-launcher
 	arch = any
 	license = MIT
@@ -18,7 +18,7 @@ pkgbase = faugus-launcher
 	depends = libadwaita
 	depends = libmanette
 	depends = webkitgtk-6.0
-	source = git+https://github.com/Faugus/faugus-launcher.git#tag=2.6.5
-	sha256sums = 7ea46c1bc251308bf9584f15c1a4922626dcd7ea547b4754bee0fa2c4f86ad5e
+	source = git+https://github.com/Faugus/faugus-launcher.git#tag=2.6.6
+	sha256sums = d408fdfacd6b4ce6aaec8ec07342b68fb8d446563f891e476690dc1348bc1721
 
 pkgname = faugus-launcher
