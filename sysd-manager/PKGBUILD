@@ -2,7 +2,7 @@
 # Contributor: Pierre-Luc Rigaux
 
 pkgname=sysd-manager
-pkgver=2.28.0
+pkgver=2.28.2
 pkgrel=1
 pkgdesc="A user-friendly GUI to manage systemd units"
 arch=("x86_64")
@@ -12,7 +12,7 @@ depends=("gtk4" "libadwaita" "systemd-libs" "gtksourceview5" "gettext")
 makedepends=("cargo" "git")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/plrigaux/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 _pkgsrcdir=${pkgname}-${pkgver}
-sha256sums=('4ec7781c238d11b4573f23ea9c848b6cc9e8c0c81fa0c922bb33e7f7ba0fd477')
+sha256sums=('0d472866405eac641971ffb8fa47addfe442d872f585d1bbb2bb8ae10017c995')
 
 prepare() {
 	cd ${_pkgsrcdir}
