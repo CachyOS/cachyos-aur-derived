@@ -1,6 +1,6 @@
 pkgbase = sunshine
 	pkgdesc = Self-hosted game stream host for Moonlight
-	pkgver = 2026.1220.234147
+	pkgver = 2026.1221.134454
 	pkgrel = 1
 	url = https://app.lizardbyte.dev/Sunshine
 	install = sunshine.install
@@ -50,7 +50,7 @@ pkgbase = sunshine
 	depends = which
 	optdepends = cuda: Nvidia GPU encoding support
 	optdepends = libva-mesa-driver: AMD GPU encoding support
-	source = sunshine::git+https://github.com/LizardByte/Sunshine.git#tag=v2026.1220.234147
-	sha256sums = 48c195bf7832386855d46852f58c601d40e153a545dedb98406956f69909d201
+	source = sunshine::git+https://github.com/LizardByte/Sunshine.git#tag=v2026.1221.134454
+	sha256sums = 11eef55e6c2ab10423f514caab5d51deb30bf881d2b40cf65312af8b7e80b94b
 
 pkgname = sunshine
