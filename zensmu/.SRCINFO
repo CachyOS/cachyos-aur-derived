@@ -1,6 +1,6 @@
 pkgbase = zensmu
 	pkgdesc = Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry
-	pkgver = 0.13.9
+	pkgver = 0.13.12
 	pkgrel = 1
 	url = https://github.com/brauliobo/zensmu
 	install = zensmu.install
@@ -23,9 +23,9 @@ pkgbase = zensmu
 	conflicts = zensmu-bin
 	conflicts = zensmu-git
 	noextract = ryzen-smu-dkms-src-0.4.2.tar.gz
-	source = zensmu-0.13.9.tar.gz::https://github.com/brauliobo/zensmu/archive/refs/tags/v0.13.9.tar.gz
+	source = zensmu-0.13.12.tar.gz::https://github.com/brauliobo/zensmu/archive/refs/tags/v0.13.12.tar.gz
 	source = ryzen-smu-dkms-src-0.4.2.tar.gz::https://github.com/brauliobo/ryzen_smu/releases/download/v0.4.2/ryzen-smu-dkms-src-0.4.2.tar.gz
-	sha256sums = 0d8660de1f22b2102fcf3bc66ad86ec6c3af07ba8965fb7b2c0bd88b7ce3363c
+	sha256sums = 0334fe6ea2c6b2033edefe00d3fa7fc6238df7c9b1895ce405984b0a3e13352e
 	sha256sums = 45b989eac1430e679ab3e0e21a6d1d3423016878059fb7ed5f86e555b04981df
 
 pkgname = zensmu
