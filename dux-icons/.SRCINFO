@@ -1,0 +1,16 @@
+pkgbase = dux-icons
+	pkgdesc = Icon theme generator that recolors app, folder and file type icons from Material colors
+	pkgver = 2.2.1
+	pkgrel = 1
+	url = https://github.com/duxlabs-dev/dux-icons
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = MIT
+	makedepends = go
+	depends = glibc
+	depends = hicolor-icon-theme
+	source = dux-icons-2.2.1.tar.gz::https://github.com/duxlabs-dev/dux-icons/archive/refs/tags/v2.2.1.tar.gz
+	sha256sums = 23db5123a5fcce9f31179091e7987a97799ce81918d252ca0279da6c23a98712
+
+pkgname = dux-icons
