@@ -36,6 +36,93 @@ git fetch origin "$base_branch"
 mkdir -p .ci/pr-bodies
 : >.ci/update-check/update-failures.txt
 
+find_update_pr() {
+  # An open PR targeting another base still prevents us from overwriting its branch.
+  gh pr list --head "$1" --state open \
+    --json number,isCrossRepository \
+    --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty'
+}
+
+# Print why a bot PR needs a human, or nothing if it can be merged automatically.
+manual_review_reason() {
+  local number="$1" pkg="$2" branch="$3" pr="$4"
+  local reason reviews closed_prs closed_pr closed_by
+
+  # Only merge when the risk scan in render-pr-body.sh explicitly came back clean.
+  reason="$(jq -r '
+    if any(.labels[]; .name | ascii_downcase == "hold") then "it has the hold label"
+    elif (.body // "" | contains("- none detected by static diff scan") | not) then "it has risk flags"
+    else empty end
+  ' <<<"$pr")" || return 1
+  if [[ -n "$reason" ]]; then
+    printf '%s\n' "$reason"
+    return 0
+  fi
+
+  if [[ -f "$pkg/.update-hook.sh" ]] && grep -q 'sync-from-aur\.sh' "$pkg/.update-hook.sh"; then
+    printf 'it copies values from the AUR\n'
+    return 0
+  fi
+
+  # Use each reviewer's latest verdict; plain comments do not change it.
+  reviews="$(gh api --paginate --slurp "repos/{owner}/{repo}/pulls/$number/reviews?per_page=100")" || return 1
+  reason="$(jq -r '
+    add // []
+    | map(select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED"))
+    | group_by(.user.login)
+    | if any(.[]; last.state == "CHANGES_REQUESTED") then "changes were requested" else empty end
+  ' <<<"$reviews")" || return 1
+  if [[ -n "$reason" ]]; then
+    printf '%s\n' "$reason"
+    return 0
+  fi
+
+  # A person closing an earlier PR for this version rejected it. The bot itself
+  # only closes superseded PRs, which must not block the version later on.
+  closed_prs="$(gh pr list --head "$branch" --state closed --limit 100 \
+    --json number,state,isCrossRepository \
+    --jq '.[] | select(.state == "CLOSED" and .isCrossRepository == false) | .number')" || return 1
+  for closed_pr in $closed_prs; do
+    closed_by="$(gh api "repos/{owner}/{repo}/issues/$closed_pr" --jq '.closed_by.login // "unknown"')" || return 1
+    if [[ "$closed_by" != "github-actions[bot]" ]]; then
+      printf 'this version was rejected in #%s\n' "$closed_pr"
+      return 0
+    fi
+  done
+}
+
+merge_update_pr() {
+  local number="$1" pkg="$2" branch="$3" expected_sha="${4:-}"
+  local pr reason
+
+  [[ "${AUTO_MERGE:-false}" == "true" ]] || return 0
+
+  # Verify the PR author's GitHub login. The updater pushes a single commit,
+  # so leave PRs with follow-up commits for manual review.
+  pr="$(gh api "repos/{owner}/{repo}/pulls/$number")" || return 1
+  if ! jq -e --arg base "$base_branch" --arg head "$branch" '
+    .user.login == "github-actions[bot]" and .state == "open" and .draft == false
+    and .commits == 1 and .head.repo.id == .base.repo.id
+    and .base.ref == $base and .head.ref == $head
+  ' <<<"$pr" >/dev/null; then
+    printf 'Skipping auto-merge for PR #%s\n' "$number"
+    return 0
+  fi
+
+  reason="$(manual_review_reason "$number" "$pkg" "$branch" "$pr")" || return 1
+  if [[ -n "$reason" ]]; then
+    printf 'Leaving PR #%s for manual review: %s\n' "$number" "$reason"
+    return 0
+  fi
+
+  # Pin new PRs to the commit we pushed and retries to the head we just checked.
+  if [[ -z "$expected_sha" ]]; then
+    expected_sha="$(jq -er '.head.sha' <<<"$pr")" || return 1
+  fi
+  printf 'Squash merging PR #%s (%s)\n' "$number" "$branch"
+  gh pr merge "$number" --squash --match-head-commit "$expected_sha"
+}
+
 close_superseded_update_prs() {
   local pkg="$1"
   local current_branch="$2"
@@ -95,6 +182,13 @@ publish_failed() {
   reset_to_base
 }
 
+merge_failures=0
+merge_failed() {
+  merge_failures=$((merge_failures + 1))
+  printf 'merge failed: %s (#%s)\n' "$1" "$2" >>.ci/update-check/update-failures.txt
+  printf 'Could not merge PR #%s for %s\n' "$2" "$1" >&2
+}
+
 count=0
 while IFS= read -r pkg; do
   [[ -n "$pkg" ]] || continue
@@ -108,10 +202,10 @@ while IFS= read -r pkg; do
   safe_version="$(printf '%s' "$new_version" | tr -c 'A-Za-z0-9._-' '-')"
   branch="bot/update/${pkg}-${safe_version}"
 
-  pr_number="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')" \
-    || { publish_failed "$pkg"; continue; }
+  pr_number="$(find_update_pr "$branch")" || { publish_failed "$pkg"; continue; }
   if [[ -n "$pr_number" ]]; then
-    printf 'PR #%s is already open for %s; skipping\n' "$pr_number" "$pkg"
+    printf 'PR #%s is already open for %s\n' "$pr_number" "$pkg"
+    merge_update_pr "$pr_number" "$pkg" "$branch" || merge_failed "$pkg" "$pr_number"
     continue
   fi
 
@@ -141,28 +235,30 @@ while IFS= read -r pkg; do
   # No open PR uses this branch (checked above), so a leftover one can be overwritten.
   git push --force origin "$branch" || { publish_failed "$pkg"; continue; }
 
-  created_pr=false
-  pr_number="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')" || pr_number=""
+  pr_number="$(find_update_pr "$branch")" || { publish_failed "$pkg"; continue; }
   if [[ -n "$pr_number" ]]; then
     gh pr edit "$pr_number" \
       --title "${pkg}: update to ${new_version}" \
       --body-file "$body_file" \
       --base "$base_branch" || { publish_failed "$pkg"; continue; }
   else
-    gh pr create \
+    pr_url="$(gh pr create \
       --title "${pkg}: update to ${new_version}" \
       --body-file "$body_file" \
       --base "$base_branch" \
-      --head "$branch" || { publish_failed "$pkg"; continue; }
-    created_pr=true
-    pr_number="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')" || pr_number=""
+      --head "$branch")" || { publish_failed "$pkg"; continue; }
+    printf '%s\n' "$pr_url"
+    pr_number="${pr_url##*/}"
+    count=$((count + 1))
   fi
 
   close_superseded_update_prs "$pkg" "$branch" "$new_version" "$pr_number"
-
-  if [[ "$created_pr" == "true" ]]; then
-    count=$((count + 1))
-  fi
+  merge_update_pr "$pr_number" "$pkg" "$branch" "$(git rev-parse HEAD)" || merge_failed "$pkg" "$pr_number"
 done <"$outdated_file"
 
 reset_to_base
+
+if ((merge_failures > 0)); then
+  printf 'error: %s pull request(s) could not be merged\n' "$merge_failures" >&2
+  exit 1
+fi
