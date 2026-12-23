@@ -1,6 +1,6 @@
 pkgbase = mongodb-compass
 	pkgdesc = The official GUI for MongoDB
-	pkgver = 1.54.1
+	pkgver = 1.55.0
 	pkgrel = 1
 	url = https://www.mongodb.com/products/compass
 	arch = x86_64
@@ -18,12 +18,12 @@ pkgbase = mongodb-compass
 	depends = lsb-release
 	depends = nodejs>=22.21.1
 	optdepends = org.freedesktop.secrets
-	source = mongodb-compass-1.54.1.tar.gz::https://github.com/mongodb-js/compass/archive/v1.54.1.tar.gz
+	source = mongodb-compass-1.55.0.tar.gz::https://github.com/mongodb-js/compass/archive/v1.55.0.tar.gz
 	source = hadron-build-ffmpeg.diff
 	source = fix-argv.diff
 	source = disable-update-checks.diff
 	source = update-dependencies.diff
-	b2sums = 98f7511131a123c698b780b918fac7cbfc0ff89034faa390f3d69254862a75314b2d8e5e2faac6dac95002f9befa05ac4564d3b8f13400b16f5dbae77953b880
+	b2sums = a630b6daa8c06c54160508fa4461a689ad91a878247ff3d60dbc62a6b2988a036d81749c483acf7ad3f6f399e0ba92a67ffc81a384539e2e5eb840871af94eed
 	b2sums = f6b29b3fbe7f2b35fa9c855716447cc60f914820eb79aeecd82b743e0f364bf0b7619dd7fad48bc899ee79221e9fefdd47a63286ebc84097a9d91c445ce81bfd
 	b2sums = 925dbea3aa18e5ac3529276f0c5d4c42d7ae5cb81cc9e5df3b411af751b8314e9a20bd0c5c7af144d2cdd11a26634a11aa7c064545d96003566640f5005375df
 	b2sums = 2abf7d270582feb99bfee914928cdf9dbae18b11edd787dd906d36f43d9e6752720636b4dab82149aaf55f021acb90768e853ceaed140cd321f85b65685fcdb2
