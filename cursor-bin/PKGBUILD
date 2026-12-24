@@ -2,7 +2,7 @@
 
 pkgname=cursor-bin
 pkgver=3.36.4
-pkgrel=1
+pkgrel=2
 pkgdesc='AI-first coding environment'
 arch=('x86_64')
 url="https://www.cursor.com"
@@ -10,7 +10,7 @@ license=('LicenseRef-Cursor_EULA')
 # upstream uses Electron newer than internal VSCode
 _electron=electron40
 depends=(xdg-utils ripgrep $_electron nodejs
-  'gcc-libs' 'hicolor-icon-theme' 'libxkbfile')
+  'libgcc' 'libstdc++' 'hicolor-icon-theme' 'libxkbfile')
 options=(!strip !debug) # Don't break ext of VSCode
 _commit=5bc9968f8fd296fb222e9752a5194c9ae05aa76c
 source=("https://downloads.cursor.com/production/${_commit}/linux/x64/deb/amd64/deb/cursor_${pkgver}_amd64.deb"

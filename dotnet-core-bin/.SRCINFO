@@ -1,6 +1,6 @@
 pkgbase = dotnet-core-bin
 	pkgver = 11.0.0.sdk100
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.microsoft.com/net/core
 	arch = x86_64
 	arch = armv7h
@@ -18,7 +18,8 @@ pkgbase = dotnet-core-bin
 
 pkgname = dotnet-host-bin
 	pkgdesc = A generic driver for the .NET Core Command Line Interface (binary)
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	provides = dotnet-host
 	provides = dotnet-host=11.0.0
@@ -35,7 +36,8 @@ pkgname = aspnet-runtime-bin
 pkgname = dotnet-runtime-bin
 	pkgdesc = The .NET Core runtime (binary)
 	depends = dotnet-host>=11.0.0
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = icu
 	depends = libunwind
@@ -50,7 +52,8 @@ pkgname = dotnet-runtime-bin
 pkgname = dotnet-sdk-bin
 	pkgdesc = The .NET Core SDK (binary)
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = dotnet-runtime-bin
 	depends = dotnet-targeting-pack-bin
 	depends = aspnet-runtime-bin

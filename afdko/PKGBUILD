@@ -3,7 +3,7 @@
 
 pkgname=afdko
 pkgver=5.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc='Adobe Font Development Kit for OpenType'
 arch=(x86_64)
 url="https://github.com/adobe-type-tools/$pkgname"
@@ -21,7 +21,7 @@ _pydeps=(booleanoperations
          ufoprocessor
          unicodedata2 # for fonttools[unicode]
          zopfli) # for fonttools[woff]
-depends=(gcc-libs
+depends=(libgcc libstdc++
          glibc
          libxml2
          python

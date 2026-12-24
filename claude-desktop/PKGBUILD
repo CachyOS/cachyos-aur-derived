@@ -2,7 +2,7 @@
 
 pkgname=claude-desktop
 pkgver=19.56994.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Official Claude AI desktop app from Anthropic"
 arch=('x86_64' 'aarch64')
 url="https://claude.ai/download"
@@ -13,7 +13,8 @@ depends=('alsa-lib'
          'cairo'
          'dbus'
          'expat'
-         'gcc-libs'
+         'libgcc'
+         'libstdc++'
          'glib2'
          'glibc'
          'gtk3'
