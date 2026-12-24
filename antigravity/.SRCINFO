@@ -1,6 +1,6 @@
 pkgbase = antigravity
 	pkgdesc = Google Antigravity 2.0 multi-agent orchestration platform
-	pkgver = 2.43.0
+	pkgver = 2.43.1
 	pkgrel = 1
 	url = https://antigravity.google/product/antigravity-2
 	arch = aarch64
@@ -35,9 +35,9 @@ pkgbase = antigravity
 	source = antigravity.png
 	b2sums = ee293892bf77356bd61729e0f91f750869967908d04b1c4b6af6ca252727dbeb00d08e43875a93d0bef07db15f06c4c7987afa225dabd905be1ab7bbfb4001ac
 	b2sums = 772849ebf4574dccc7d2fc30751baed10b4a5d4091c524f3d69938192387693501c0c54ea5b43fa2ed382f70ecdff369a4c65ce3d0f778c68712fa0c2b5e84b8
-	source_aarch64 = Antigravity-2.43.0-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.tar.gz
-	b2sums_aarch64 = 4abf7c4f4694c5e6dfc2e632459a057244bb0ef3ca75824191e593038c79df477868bdfe10bc0af3454f5dd92533ad2ed325034614c01e965f0a07d7519c759b
-	source_x86_64 = Antigravity-2.43.0-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.tar.gz
-	b2sums_x86_64 = 002c8fa4db8a8c69171493e169267cb707a5f07fd53f7428cd97ed1b1098570ee5b43953a5fe4a8d3760dda5b614408b44ff3bf8be79e80ed9fd595b5a1a01c9
+	source_aarch64 = Antigravity-2.43.1-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-arm/Antigravity.tar.gz
+	b2sums_aarch64 = b285a7a8e40f3a13f24a0302eb1c83129c939f38e15e960f6f583a0114d812081e2a4eb176ce6df68ade583828e33a564d5f96c93faa246865679aa6f3f9f9cd
+	source_x86_64 = Antigravity-2.43.1-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-x64/Antigravity.tar.gz
+	b2sums_x86_64 = 4a8977a5c586c440fd63dbb651de6c0f555ca646ca698982fc49bce6cec2c8a04d51c9f23bcac4afd34e817a1512f89d9c262944eedc7b433ef009ca6658c1ef
 
 pkgname = antigravity
