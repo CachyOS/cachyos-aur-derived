@@ -1,6 +1,6 @@
 pkgbase = aqueous
 	pkgdesc = Aqueous single-process Wayland compositor
-	pkgver = 1.5.4
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/Seafoam-Labs/Aqueous
 	install = aqueous.install
@@ -92,10 +92,10 @@ pkgbase = aqueous
 	backup = etc/xdg/uwsm/env-aqueous
 	backup = etc/xdg/xdg-desktop-portal-aqueous/config
 	backup = etc/xdg/menus/aqueous-applications.menu
-	source = aqueous::git+https://github.com/Seafoam-Labs/Aqueous.git#tag=v1.5.4
+	source = aqueous::git+https://github.com/Seafoam-Labs/Aqueous.git#tag=v1.6.0
 	source = wlroots-0.20.3.tar.gz::https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.3/wlroots-0.20.3.tar.gz
 	source = xdg-desktop-portal-wlr-0.8.4.tar.gz::https://github.com/emersion/xdg-desktop-portal-wlr/archive/refs/tags/v0.8.4.tar.gz
-	sha256sums = 14a9d78c185207baab99b82d36cef2bd7d7f61ac37223cf0804b6af16b4959dd
+	sha256sums = efc8d02b35eafe5afa9b2c1f686e1c6c0f4b2ab663410d01975badca9ca6dd70
 	sha256sums = 5824878b5fde4092656406ff9aa95057329ad4ab62b8e3b346e7afbe6137379f
 	sha256sums = 3122966d46ab108f505525bcb2498f9121b446ee8438fbfceb73a7a1fa1ad400
 
