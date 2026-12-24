@@ -1,7 +1,7 @@
 pkgbase = libajantv2
 	pkgdesc = Open-source SDK for discovering, interrogating and controlling NTV2 professional video I/O devices from AJA Video Systems, Inc
 	pkgver = 18.0.0
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/aja-video/libajantv2
 	arch = x86_64
@@ -14,12 +14,14 @@ pkgbase = libajantv2
 	sha256sums = c6b0ffa158a33db18bb4d2511126d5064c4e501f4fba407fd3e97d27dce6488c
 
 pkgname = libajantv2
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = systemd-libs
 
 pkgname = ajantv2-tools
-	depends = gcc-libs
+	depends = libgcc
+	depends = libstdc++
 	depends = glibc
 	depends = libajantv2
 

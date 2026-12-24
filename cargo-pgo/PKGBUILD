@@ -2,10 +2,10 @@
 
 pkgname=cargo-pgo
 pkgver=0.3.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Cargo subcommand for optimizing Rust binaries with PGO and BOLT."
 url="https://github.com/kobzol/cargo-pgo"
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo')
 arch=('aarch64' 'x86_64')
 license=(MIT)

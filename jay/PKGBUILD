@@ -2,7 +2,7 @@
 
 pkgname=jay
 pkgver=1.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A Wayland Compositor'
 arch=('x86_64')
 license=(GPL-3.0-only)
@@ -12,7 +12,8 @@ provides=(
 )
 depends=(
   cairo
-  gcc-libs
+  libgcc
+  libstdc++
   glib2
   glibc
   libinput

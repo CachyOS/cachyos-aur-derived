@@ -4,7 +4,7 @@ pkgbase=libajantv2
 pkgname=('libajantv2' 'ajantv2-tools'  'ajantv2-dkms')
 pkgdesc="Open-source SDK for discovering, interrogating and controlling NTV2 professional video I/O devices from AJA Video Systems, Inc"
 pkgver=18.0.0
-pkgrel=1
+pkgrel=2
 epoch=1
 arch=("x86_64" "aarch64")
 url="https://github.com/aja-video/libajantv2"
@@ -65,7 +65,7 @@ _install() {
 }
 
 package_libajantv2() {
-  depends=("gcc-libs" "glibc" "systemd-libs")
+  depends=("libgcc" "libstdc++" "glibc" "systemd-libs")
 
   _install fakeinstall/usr/include
   _install fakeinstall/usr/lib
@@ -74,7 +74,7 @@ package_libajantv2() {
 }
 
 package_ajantv2-tools() {
-  depends=("gcc-libs" "glibc" "libajantv2")
+  depends=("libgcc" "libstdc++" "glibc" "libajantv2")
 
   _install fakeinstall/usr/bin  
 

@@ -1,7 +1,7 @@
 pkgbase = wayland-pipewire-idle-inhibit
 	pkgdesc = Inhibit wayland idle when computer is playing sound
 	pkgver = 0.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit
 	arch = x86_64
 	license = GPL-3.0-only
@@ -9,7 +9,7 @@ pkgbase = wayland-pipewire-idle-inhibit
 	makedepends = clang
 	makedepends = wayland
 	makedepends = wayland-protocols
-	depends = gcc-libs
+	depends = libgcc
 	depends = glibc
 	depends = libpipewire
 	source = wayland-pipewire-idle-inhibit-0.7.1.tar.gz::https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/archive/refs/tags/v0.7.1.tar.gz

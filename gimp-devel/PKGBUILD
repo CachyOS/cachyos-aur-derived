@@ -4,7 +4,7 @@ _pkgname=gimp
 pkgname=${_pkgname}-devel
 pkgver=3.2.0rc3
 _pkgver=3.2.0-RC3
-pkgrel=2
+pkgrel=3
 pkgdesc='GNU Image Manipulation Program (development release)'
 url='https://www.gimp.org/'
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -16,7 +16,9 @@ depends=(
   'cairo'
   'fontconfig'
   'freetype2'
-  'gcc-libs'
+  'libgcc'
+  'libgomp'
+  'libstdc++'
   'gdk-pixbuf2'
   'gegl'
   'glib2'
