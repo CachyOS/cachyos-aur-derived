@@ -1,0 +1,6 @@
+[flectar-mail-bin]
+source = "github"
+github = "flectar/mail"
+use_latest_release = true
+from_pattern = '^v([0-9.]+)-?(.*)$'
+to_pattern = '\1\2'
