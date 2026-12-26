@@ -1,7 +1,7 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
-pkgver=2.7.0
+pkgver=2.7.2
 pkgrel=1
 pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'icoextract' 'gtk4' 'libadwaita' 'libmanette' 'webkitgtk-6.0')
 makedepends=('gettext' 'git' 'meson')
 source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('f119cdf45e98a2919065baaa5633afffaa1efb2a609928b5890d4f4cf3b0c6cd')
+sha256sums=('e5980be8768118901f721301be6eb105209c2d08a052d1e125f88e23eb075041')
 
 build() {
     arch-meson "${pkgname}" build
