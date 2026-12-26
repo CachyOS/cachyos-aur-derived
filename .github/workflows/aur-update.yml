@@ -98,10 +98,13 @@ jobs:
             cat .ci/update-check/summary.md >>"$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Open update pull requests
+      - name: Open and merge update pull requests
+        env:
+          AUTO_MERGE: ${{ github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
         run: |
           sudo -u builder -H env \
             BASE_BRANCH="$BASE_BRANCH" \
+            AUTO_MERGE="$AUTO_MERGE" \
             GH_TOKEN="$GH_TOKEN" \
             UPDATE_LIMIT="$UPDATE_LIMIT" \
             VERIFY_SOURCE="$VERIFY_SOURCE" \
@@ -118,7 +121,7 @@ jobs:
           if [[ -n "${GITHUB_STEP_SUMMARY:-}" && -s "$failure_file" ]]; then
             {
               printf '\n## Pull request update failures\n\n'
-              printf 'These outdated packages could not be updated and did not receive a pull request:\n\n'
+              printf 'These package updates failed during preparation, publication, or merge:\n\n'
               printf '```text\n'
               cat "$failure_file"
               printf '```\n'
