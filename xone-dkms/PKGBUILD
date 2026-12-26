@@ -7,7 +7,7 @@
 
 _pkgname="xone"
 pkgname="xone-dkms"
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Modern Linux driver for Xbox One and Xbox Series X|S controllers'
 url="https://github.com/dlundqvist/xone"
@@ -24,7 +24,7 @@ makedepends=(
 
 _pkgsrc="dlundqvist.xone"
 source=("$_pkgsrc"::"git+$url.git#tag=v$pkgver")
-sha256sums=('45895a0521c620742b21be6175662ec8df0f00956af770d38ac5959523eae9b5')
+sha256sums=('fcaa6da76094f4b6060d97de03760063659a6d7a66f75a4c4e7815c470b41957')
 
 package() {
   # set module version
