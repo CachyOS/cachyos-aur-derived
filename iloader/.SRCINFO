@@ -1,6 +1,6 @@
 pkgbase = iloader
 	pkgdesc = User-friendly sideloader
-	pkgver = 2.4.5
+	pkgver = 2.4.6
 	pkgrel = 1
 	url = https://github.com/nab138/iloader
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = iloader
 	conflicts = iloader-appimage
 	conflicts = iloader-bin
 	options = !lto
-	source = iloader-2.4.5.tar.gz::https://github.com/nab138/iloader/archive/refs/tags/v2.4.5.tar.gz
+	source = iloader-2.4.6.tar.gz::https://github.com/nab138/iloader/archive/refs/tags/v2.4.6.tar.gz
 	source = iloader.desktop
-	sha256sums = d379041adfdb7679574bb71d9e4144dd5b98e4ac16b49dba1fdd56913553da0a
+	sha256sums = 7408e12c8a9163647c1ca393da1c1420c1887c5e6c1d0ebe9840aaf69ac3dd14
 	sha256sums = 755768d09b767b37df904b2afd092c9e52263d5a9752780a1b054f6229d8fa92
 
 pkgname = iloader
