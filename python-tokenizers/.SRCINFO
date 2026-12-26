@@ -1,6 +1,6 @@
 pkgbase = python-tokenizers
 	pkgdesc = Fast State-of-the-Art Tokenizers optimized for Research and Production
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/huggingface/tokenizers
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = python-tokenizers
 	depends = libstdc++
 	depends = glibc
 	options = !lto
-	source = tokenizers-1.0.0.tar.gz::https://github.com/huggingface/tokenizers/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 5c1a69a4fcee9e776827a6f576da8c79ca97bc8ff720f1f35102c39334c80749
+	source = tokenizers-1.0.1.tar.gz::https://github.com/huggingface/tokenizers/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 6dc5738cc23d1ca13034e50cd2c7d8c3d272340ea60bb84ca8dfa1e5ca4aca55
 
 pkgname = python-tokenizers
