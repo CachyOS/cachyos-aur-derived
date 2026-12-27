@@ -29,5 +29,27 @@ if [ -r "${flags_file}" ]; then
   done
 fi
 
+# Niri's xwayland-satellite cannot pass drags between X11 and Wayland.
+prefer_wayland_on_niri() {
+  [ "${XDG_SESSION_TYPE:-}" = wayland ] && [ -n "${WAYLAND_DISPLAY:-}" ] || return 1
+  case ":${XDG_CURRENT_DESKTOP:-}:" in
+    *:niri:*) ;;
+    *) return 1 ;;
+  esac
+
+  # Respect explicit choices from the flags file and the command line.
+  for arg do
+    case ${arg} in
+      --) break ;;
+      --ozone-platform|--ozone-platform=*) return 1 ;;
+    esac
+  done
+  return 0
+}
+
+if prefer_wayland_on_niri "$@"; then
+  set -- --ozone-platform=wayland "$@"
+fi
+
 launcher_dir="$(dirname "$(readlink -f "$0")")"
 exec "${launcher_dir}/ChatGPT" "$@"
