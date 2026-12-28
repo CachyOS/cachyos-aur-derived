@@ -3,7 +3,7 @@
 pkgname=antigravity
 pkgver=2.43.1
 _build=4643048328658944
-pkgrel=1
+pkgrel=2
 pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform'
 arch=(aarch64 x86_64)
 url=https://antigravity.google/product/antigravity-2
@@ -32,7 +32,7 @@ depends=(alsa-lib
          pango
          systemd-libs)
 options=(!strip !debug)
-source=(antigravity.desktop
+source=(antigravity-app.desktop
         antigravity.png)
 source_x86_64=(Antigravity-$pkgver-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-x64/Antigravity.tar.gz)
 source_aarch64=(Antigravity-$pkgver-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-arm/Antigravity.tar.gz)
@@ -52,6 +52,6 @@ package() {
     ln -s /opt/Antigravity/LICENSE.electron.txt -t "$pkgdir/usr/share/licenses/$pkgname"
     ln -s /opt/Antigravity/LICENSES.chromium.html -t "$pkgdir/usr/share/licenses/$pkgname"
 
-    install -Dm644 $pkgname.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 antigravity-app.desktop -t "$pkgdir/usr/share/applications"
     install -Dm644 $pkgname.png -t "$pkgdir/usr/share/icons/hicolor/512x512/apps"
 }
