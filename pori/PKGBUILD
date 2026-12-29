@@ -1,8 +1,8 @@
 # Maintainer: Zoey Bauer <zoey.erin.bauer@gmail.com>
 # Maintainer: Caroline Snyder <hirpeng@gmail.com>
 pkgname=pori
-pkgver=0.2.0
-pkgrel=2
+pkgver=1.0.0
+pkgrel=1
 pkgdesc="Pori: Systemd Mount Manager"
 arch=('x86_64')
 url="https://github.com/Seafoam-Labs/Pori"
@@ -21,7 +21,7 @@ makedepends=('zig')
 # Source tarball from GitHub release
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Seafoam-Labs/Pori/archive/v${pkgver}.tar.gz")
 
-sha256sums=('34ca896f1514978473985af30f32168de2407f73a17cc84a780248ab7cb17350')
+sha256sums=('b30c8605ca559fd397c02eee65c6e4ccbedbfa27115e123a180a91556c106e37')
 
 prepare() {
   cd "$srcdir/Pori-${pkgver}/Pori.Ui"
