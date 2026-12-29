@@ -5,7 +5,7 @@
 
 pkgname=claude-code
 pkgver=2.1.358
-pkgrel=2
+pkgrel=3
 pkgdesc="An agentic coding tool that lives in your terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/anthropics/claude-code"
@@ -44,8 +44,9 @@ package() {
 #!/bin/sh
 export DISABLE_UPDATES=1
 export DISABLE_INSTALLATION_CHECKS=1
-# Preserve an explicit empty override. Even "0" disables nonessential traffic.
-export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="${CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC-1}"
+# Disabling all nonessential traffic also disables Remote Control.
+export DISABLE_TELEMETRY="${DISABLE_TELEMETRY-1}"
+export DISABLE_ERROR_REPORTING="${DISABLE_ERROR_REPORTING-1}"
 exec /opt/claude-code/bin/claude "$@"
 EOF
 	chmod 755 "${pkgdir}/usr/bin/claude"
