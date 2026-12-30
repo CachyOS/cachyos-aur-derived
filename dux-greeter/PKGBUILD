@@ -3,7 +3,7 @@
 pkgname=dux-greeter
 _qml_common=dux-qml-common
 _binname=dms-greeter
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='greetd login screen with the Dux Shell look, built on the Dux Qt runtime'
 arch=(x86_64 aarch64)
@@ -23,7 +23,7 @@ conflicts=(dux-greeter-git
 install=$pkgname.install
 source=("git+$url.git#tag=v$pkgver"
         "git+${url/$pkgname/$_qml_common}")
-sha256sums=('aaabc3e21dd62cc2d8da30584c7b377084071791fa840dcc43af4fe10e755a31'
+sha256sums=('f6e26f758831ec768070accf1b3353f1647b8eeea1a96fe0bc1485e66b33a5e4'
             'SKIP')
 
 prepare() {
