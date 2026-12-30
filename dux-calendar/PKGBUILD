@@ -3,7 +3,7 @@
 pkgname=dux-calendar
 _qml_common=dux-qml-common
 _binname=dcal
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='Calendar with local, Google, Microsoft, CalDAV and iCloud support, built on the Dux Qt runtime'
 arch=(x86_64 aarch64)
@@ -19,7 +19,7 @@ conflicts=(dux-calendar-git
            dux-calendar-bin)
 source=("git+$url.git#tag=v$pkgver"
         "git+${url/$pkgname/$_qml_common}")
-sha256sums=('a91b6211d45e8a10c9eb5d0dea4d068338e35b56120b5af00d9fe627b951c9dc'
+sha256sums=('513ae875584b7474e2bd0d113fc957bfc96d5b81b63c123cb04998b7fa6edc32'
             'SKIP')
 
 prepare() {
