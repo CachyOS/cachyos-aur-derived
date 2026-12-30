@@ -3,7 +3,7 @@
 pkgname=dux-edit
 _qml_common=dux-qml-common
 _binname=dedit
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='Text and document editor with tabs, crash recovery, syntax highlighting and Markdown preview, built on the Dux Qt runtime'
 arch=(x86_64 aarch64)
@@ -22,7 +22,7 @@ conflicts=(dux-edit-git
            dux-edit-bin)
 source=("git+$url.git#tag=v$pkgver"
         "git+${url/$pkgname/$_qml_common}")
-sha256sums=('1e5d045ec43c3e58256d948d900d953f9ecc2fd08fe3fd3b705065d236a57af1'
+sha256sums=('ba722183a6bc9b5eda805fd05ff41c8386e282e4013f80bc542cd7022a1fa0d6'
             'SKIP')
 
 prepare() {
