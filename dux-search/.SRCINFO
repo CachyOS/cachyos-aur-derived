@@ -1,6 +1,6 @@
 pkgbase = dux-search
 	pkgdesc = Fast indexed filesystem search service for the Dux Shell launcher
-	pkgver = 2.2.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-search
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = dux-search
 	license = MIT
 	makedepends = go
 	depends = glibc
-	provides = dsearch=2.2.1
+	provides = dsearch=2.2.2
 	conflicts = dux-search-git
 	conflicts = dux-search-bin
-	source = dux-search-2.2.1.tar.gz::https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v2.2.1.tar.gz
-	sha256sums = 909ae3abfc3553266735b5acc37e2f968f89b142be37c830344f72b961ef3fb3
+	source = dux-search-2.2.2.tar.gz::https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v2.2.2.tar.gz
+	sha256sums = 8061f284075979545897e20938a359ad75ff5cac3c6805ed5eea2cd6c670ae22
 
 pkgname = dux-search
