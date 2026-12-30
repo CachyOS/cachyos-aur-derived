@@ -1,6 +1,6 @@
 pkgbase = dux-files
 	pkgdesc = File manager with tabs, split panes, network shares and a portal file chooser, built on the Dux Qt runtime
-	pkgver = 2.2.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-files
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = dux-files
 	optdepends = qt6-webengine: pdf previews
 	optdepends = udisks2: devices sidebar
 	optdepends = xdg-desktop-portal: use dfiles as the file chooser
-	provides = dfiles=2.2.1
+	provides = dfiles=2.2.2
 	conflicts = dux-files-git
 	conflicts = dux-files-bin
-	source = git+https://github.com/duxlabs-dev/dux-files.git#tag=v2.2.1
+	source = git+https://github.com/duxlabs-dev/dux-files.git#tag=v2.2.2
 	source = git+https://github.com/duxlabs-dev/dux-qml-common
-	sha256sums = 731cd8eb18cf9d64c5a0eb828ace23707d527ec96b070d198e57b19c9a9477ba
+	sha256sums = c36f92ff9e1ac505fa06d23fd00d11895ee6e366d404ddef5f83dc390720be51
 	sha256sums = SKIP
 
 pkgname = dux-files
