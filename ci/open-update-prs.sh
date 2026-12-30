@@ -43,15 +43,45 @@ find_update_pr() {
     --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty'
 }
 
+# Mask literal version values and hashes inside checksum arrays only.
+pkgbuild_template() {
+  git show "$1:$2/PKGBUILD" | awk '
+    /^pkgver=[[:alnum:]_.+]+$/ { $0 = "pkgver=" }
+    /^pkgrel=[0-9]+(\.[0-9]+)?$/ { $0 = "pkgrel=" }
+    /^(md5|sha(1|224|256|384|512)|b2)sums(_[[:alnum:]_]+)?=\(/, /\)/ {
+      if (!/\)/ || /\)[[:space:]]*$/) gsub(/[[:xdigit:]]{32,128}/, "<hash>")
+    }
+    { print }
+  '
+}
+
+# Check the entire update, including any commits made by hook.
+is_simple_update() {
+  local pkg="$1" base="$2" commit="$3" summary files before after
+  [[ "$(git show -s --format=%P "$commit")" == "$base" ]] || return 1
+
+  summary="$(git diff --summary "$base" "$commit")" || return 1
+  [[ -z "$summary" ]] || return 1
+
+  files="$(git diff --name-only "$base" "$commit" -- \
+    . ":(exclude)$pkg/.SRCINFO")" || return 1
+  [[ "$files" == "$pkg/PKGBUILD" ]] || return 1
+
+  before="$(pkgbuild_template "$base" "$pkg")" || return 1
+  after="$(pkgbuild_template "$commit" "$pkg")" || return 1
+  [[ "$before" == "$after" ]]
+}
+
 # Print why a bot PR needs a human, or nothing if it can be merged automatically.
 manual_review_reason() {
   local number="$1" pkg="$2" branch="$3" pr="$4"
   local reason reviews closed_prs closed_pr closed_by
 
-  # Only merge when the risk scan in render-pr-body.sh explicitly came back clean.
-  reason="$(jq -r '
+  # Use the local scan because PR descriptions are editable.
+  reason="$(jq -r --rawfile body ".ci/pr-bodies/$pkg.md" '
     if any(.labels[]; .name | ascii_downcase == "hold") then "it has the hold label"
-    elif (.body // "" | contains("- none detected by static diff scan") | not) then "it has risk flags"
+    elif ($body | contains("- none detected by static diff scan") | not)
+      then "it has risk flags"
     else empty end
   ' <<<"$pr")" || return 1
   if [[ -n "$reason" ]]; then
@@ -92,18 +122,21 @@ manual_review_reason() {
 }
 
 merge_update_pr() {
-  local number="$1" pkg="$2" branch="$3" expected_sha="${4:-}"
-  local pr reason
+  local number="$1" pkg="$2" branch="$3" expected_sha="$4" base="$5"
+  local pr reason diff_status=0
 
-  [[ "${AUTO_MERGE:-false}" == "true" ]] || return 0
+  [[ "${AUTO_MERGE:-false}" == true && "$base_branch" == master ]] || return 0
+  is_simple_update "$pkg" "$base" "$expected_sha" || return 0
 
   # Verify the PR author's GitHub login. The updater pushes a single commit,
   # so leave PRs with follow-up commits for manual review.
   pr="$(gh api "repos/{owner}/{repo}/pulls/$number")" || return 1
-  if ! jq -e --arg base "$base_branch" --arg head "$branch" '
+  if ! jq -e --arg base "$base_branch" --arg head "$branch" \
+    --arg sha "$expected_sha" '
     .user.login == "github-actions[bot]" and .state == "open" and .draft == false
-    and .commits == 1 and .head.repo.id == .base.repo.id
-    and .base.ref == $base and .head.ref == $head
+    and .commits == 1 and .head.repo.id != null
+    and .head.repo.id == .base.repo.id
+    and .base.ref == $base and .head.ref == $head and .head.sha == $sha
   ' <<<"$pr" >/dev/null; then
     printf 'Skipping auto-merge for PR #%s\n' "$number"
     return 0
@@ -115,10 +148,17 @@ merge_update_pr() {
     return 0
   fi
 
-  # Pin new PRs to the commit we pushed and retries to the head we just checked.
-  if [[ -z "$expected_sha" ]]; then
-    expected_sha="$(jq -er '.head.sha' <<<"$pr")" || return 1
+  # Check the package on the latest base too,
+  # without blocking updates to unrelated packages.
+  git fetch --quiet origin "$base_branch" || return 1
+  git diff --quiet "$base" FETCH_HEAD -- ":(literal)$pkg" || diff_status=$?
+  if ((diff_status == 1)); then
+    printf 'Leaving PR #%s for review: %s changed on %s\n' \
+      "$number" "$pkg" "$base_branch"
+    return 0
   fi
+  ((diff_status == 0)) || return 1
+
   printf 'Squash merging PR #%s (%s)\n' "$number" "$branch"
   gh pr merge "$number" --squash --match-head-commit "$expected_sha"
 }
@@ -205,7 +245,6 @@ while IFS= read -r pkg; do
   pr_number="$(find_update_pr "$branch")" || { publish_failed "$pkg"; continue; }
   if [[ -n "$pr_number" ]]; then
     printf 'PR #%s is already open for %s\n' "$pr_number" "$pkg"
-    merge_update_pr "$pr_number" "$pkg" "$branch" || merge_failed "$pkg" "$pr_number"
     continue
   fi
 
@@ -213,6 +252,7 @@ while IFS= read -r pkg; do
 
   git checkout -B "$branch" "origin/$base_branch"
   git reset --hard "origin/$base_branch"
+  base="$(git rev-parse HEAD)"
 
   if ! ci/update-one.sh "$pkg"; then
     printf 'update failed: %s\n' "$pkg" >>.ci/update-check/update-failures.txt
@@ -232,15 +272,17 @@ while IFS= read -r pkg; do
 
   git add "$pkg/PKGBUILD" "$pkg/.SRCINFO"
   git commit -m "${pkg}: update to ${new_version}"
-  # No open PR uses this branch (checked above), so a leftover one can be overwritten.
-  git push --force origin "$branch" || { publish_failed "$pkg"; continue; }
+  expected_sha="$(git rev-parse HEAD)"
+  if ! git push --force-with-lease origin \
+    "$expected_sha:refs/heads/$branch"; then
+    publish_failed "$pkg"
+    continue
+  fi
 
   pr_number="$(find_update_pr "$branch")" || { publish_failed "$pkg"; continue; }
   if [[ -n "$pr_number" ]]; then
-    gh pr edit "$pr_number" \
-      --title "${pkg}: update to ${new_version}" \
-      --body-file "$body_file" \
-      --base "$base_branch" || { publish_failed "$pkg"; continue; }
+    # Another PR was opened while the update was being prepared.
+    continue
   else
     pr_url="$(gh pr create \
       --title "${pkg}: update to ${new_version}" \
@@ -252,8 +294,13 @@ while IFS= read -r pkg; do
     count=$((count + 1))
   fi
 
+  if ! merge_update_pr "$pr_number" "$pkg" "$branch" \
+    "$expected_sha" "$base"; then
+    merge_failed "$pkg" "$pr_number"
+    continue
+  fi
+
   close_superseded_update_prs "$pkg" "$branch" "$new_version" "$pr_number"
-  merge_update_pr "$pr_number" "$pkg" "$branch" "$(git rev-parse HEAD)" || merge_failed "$pkg" "$pr_number"
 done <"$outdated_file"
 
 reset_to_base
