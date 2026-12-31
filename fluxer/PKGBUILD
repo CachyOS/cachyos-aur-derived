@@ -1,7 +1,7 @@
 # Maintainer: witchlliee <witchlliee@tuta.io>
 
 pkgname=fluxer
-pkgver=2026.1229.191201
+pkgver=2026.1230.214704
 pkgrel=1
 pkgdesc="A free and open source group chat, video, and voice calling app"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=(
   "fluxer-${pkgver}-x64.tar.gz::https://pkgs.fluxer.com/desktop/stable/linux/x64/${pkgver}/tar_gz"
   "fluxer.desktop"
 )
-sha256sums=('a6c46d9c7fb43f549f0fb210a438846ffecd2da7db6e32e635246eef397c8dbf'
+sha256sums=('482c1732df6c5fddf3415cc67c25e215cf049311ecc527740ef06741a4769133'
             'd126b3c15f4884517f9b0472506045991cf3b6fdcfa36b389e665394a0b96ed1')
 
 package() {
