@@ -1,0 +1,37 @@
+pkgbase = libva-vulkan-driver
+	pkgdesc = VA-API driver on top of Vulkan Video
+	pkgver = 0.1.0.r818.g5f8d6b8
+	pkgrel = 1
+	url = https://github.com/nvpro-samples/vk_video_samples/tree/vaapi-vulkan_drv_video/vk_video_vaapi
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = git
+	makedepends = libva
+	makedepends = ninja
+	makedepends = python
+	makedepends = vulkan-headers
+	depends = glibc
+	depends = glslang
+	depends = libgcc
+	depends = libstdc++
+	depends = vulkan-icd-loader
+	source = vk_video_samples::git+https://github.com/nvpro-samples/vk_video_samples.git#commit=5f8d6b80a079dca4254fcf1db01a8985a946e20b
+	source = use-system-vulkan-headers.patch
+	sha256sums = 3d9b380166a1bd8828852a091bb5f8b72d721726d83d245b09cad8f150018e89
+	sha256sums = 60b8358ff41441bf14b704fe63d0eae5ef91a3b520e16742ba46ac17339b66fa
+
+pkgname = libva-vulkan-driver
+	install = libva-vulkan-driver.install
+	optdepends = libva: VA-API client library that loads this driver
+	optdepends = libva-utils: vainfo utility to query supported profiles
+	optdepends = libva-vulkan-driver-tools: capture driver and debugging tools
+	optdepends = vulkan-driver: Vulkan ICD exposing VK_KHR_video_* extensions
+
+pkgname = libva-vulkan-driver-tools
+	pkgdesc = VA-API driver on top of Vulkan Video (capture driver and debugging tools)
+	optdepends = libva: VA-API client library for vulkan_capture_drv_video.so
+	optdepends = libva-vulkan-driver: Vulkan Video VA-API driver
+	optdepends = vulkan-driver: Vulkan ICD for GPU tools (vkva-device-probe, vkva-encode-device)

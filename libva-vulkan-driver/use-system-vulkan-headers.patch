@@ -1,0 +1,33 @@
+--- a/cmake/FindVulkanAndDependencies.cmake
++++ b/cmake/FindVulkanAndDependencies.cmake
+@@ -1,18 +1,7 @@
+ include(${CMAKE_CURRENT_LIST_DIR}/VvsFetchReport.cmake)
+ 
+-# The Vulkan headers, at a release: a fetch of a branch would build two checkouts of one commit of
+-# this tree against different headers.
+-vvs_require_fetch_source(vulkan-headers "configure with network access")
+-FetchContent_Declare(
+-    vulkan-headers
+-    GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Headers.git
+-    GIT_TAG v1.4.365
+-)
+-FetchContent_MakeAvailable(vulkan-headers)
+-vvs_report_fetched(vulkan-headers)
+-
+-set(Vulkan_INCLUDE_DIR ${vulkan-headers_SOURCE_DIR}/include CACHE PATH "Path to Vulkan include headers directory" FORCE)
+-set(VULKAN_HEADERS_INCLUDE_DIR ${vulkan-headers_SOURCE_DIR}/include CACHE PATH "Path to Vulkan local include headers directory" FORCE)
++find_package(Vulkan REQUIRED)
++set(VULKAN_HEADERS_INCLUDE_DIR "${Vulkan_INCLUDE_DIR}" CACHE PATH "Path to Vulkan local include headers directory" FORCE)
+ 
+ message(STATUS "VULKAN_HEADERS_INCLUDE_DIR: ${VULKAN_HEADERS_INCLUDE_DIR}")
+ 
+@@ -26,9 +15,6 @@ if(EXISTS "${VULKAN_HEADERS_INCLUDE_DIR}/vulkan/vulkan_core.h")
+     message(STATUS "Vulkan Complete Version Line: ${VK_HEADER_VERSION_COMPLETE_LINE}")
+ endif()
+ 
+-# Find Vulkan SDK
+-find_package(Vulkan QUIET)
+-
+ # Vulkan::Vulkan's include directory is the Vulkan_INCLUDE_DIR set above, the fetched headers. As an
+ # imported target's, it would reach the targets that link Vulkan::Vulkan as a system include
+ # directory, which compilers search after all the others, a Vulkan SDK's include directory among them
