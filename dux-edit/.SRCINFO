@@ -1,6 +1,6 @@
 pkgbase = dux-edit
 	pkgdesc = Text and document editor with tabs, crash recovery, syntax highlighting and Markdown preview, built on the Dux Qt runtime
-	pkgver = 2.2.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-edit
 	arch = x86_64
@@ -14,12 +14,12 @@ pkgbase = dux-edit
 	optdepends = hunspell: spellcheck
 	optdepends = hunspell-en_us: English spellcheck dictionary
 	optdepends = polkit: save root-owned files
-	provides = dedit=2.2.1
+	provides = dedit=2.2.2
 	conflicts = dux-edit-git
 	conflicts = dux-edit-bin
-	source = git+https://github.com/duxlabs-dev/dux-edit.git#tag=v2.2.1
+	source = git+https://github.com/duxlabs-dev/dux-edit.git#tag=v2.2.2
 	source = git+https://github.com/duxlabs-dev/dux-qml-common
-	sha256sums = 1e5d045ec43c3e58256d948d900d953f9ecc2fd08fe3fd3b705065d236a57af1
+	sha256sums = ba722183a6bc9b5eda805fd05ff41c8386e282e4013f80bc542cd7022a1fa0d6
 	sha256sums = SKIP
 
 pkgname = dux-edit
