@@ -3,7 +3,7 @@
 pkgname=dux-files
 _qml_common=dux-qml-common
 _binname=dfiles
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='File manager with tabs, split panes, network shares and a portal file chooser, built on the Dux Qt runtime'
 arch=(x86_64 aarch64)
@@ -27,7 +27,7 @@ conflicts=(dux-files-git
            dux-files-bin)
 source=("git+$url.git#tag=v$pkgver"
         "git+${url/$pkgname/$_qml_common}")
-sha256sums=('731cd8eb18cf9d64c5a0eb828ace23707d527ec96b070d198e57b19c9a9477ba'
+sha256sums=('c36f92ff9e1ac505fa06d23fd00d11895ee6e366d404ddef5f83dc390720be51'
             'SKIP')
 
 prepare() {
