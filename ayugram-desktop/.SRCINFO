@@ -1,7 +1,7 @@
 pkgbase = ayugram-desktop
 	pkgdesc = Desktop Telegram client with good customization and Ghost mode.
-	pkgver = 7.2.9
-	pkgrel = 4
+	pkgver = 7.6.0
+	pkgrel = 1
 	url = https://github.com/AyuGram/AyuGramDesktop
 	arch = x86_64
 	arch = aarch64
@@ -67,9 +67,9 @@ pkgbase = ayugram-desktop
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)
 	optdepends = webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)
 	optdepends = xdg-desktop-portal: desktop integration
-	source = AyuGram-7.2.9-full.tar.gz::https://github.com/AyuGram/AyuGramDesktop/releases/download/v7.2.9/AyuGramDesktop-7.2.9-full.tar.gz
+	source = AyuGram-7.6.0-full.tar.gz::https://github.com/AyuGram/AyuGramDesktop/releases/download/v7.6.0/AyuGramDesktop-7.6.0-full.tar.gz
 	source = td-bc9c263e2bfee06aaab41e82db51a103376030bc.tar.gz::https://github.com/tdlib/td/archive/bc9c263e2bfee06aaab41e82db51a103376030bc.tar.gz
-	sha256sums = ead2665a32f38277e76d3041a5b780100afa0d87b7b1440c1278c5229936a842
+	sha256sums = 245fb6f75a2051984cbe08466522c98a91c37dceaba608b45c2ad0600421d764
 	sha256sums = b4eb7ed255cbdce826211c9b8f84b05982dce0f02879b833e50020c3bff49576
 
 pkgname = ayugram-desktop
