@@ -1,6 +1,6 @@
 pkgbase = dux-greeter
 	pkgdesc = greetd login screen with the Dux Shell look, built on the Dux Qt runtime
-	pkgver = 2.2.1
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-greeter
 	install = dux-greeter.install
@@ -15,12 +15,12 @@ pkgbase = dux-greeter
 	optdepends = hyprland: Hyprland compositor support
 	optdepends = niri: Niri compositor support
 	optdepends = sway: Sway compositor support
-	provides = dms-greeter=2.2.1
+	provides = dms-greeter=2.2.2
 	conflicts = dux-greeter-git
 	conflicts = dux-greeter-bin
-	source = git+https://github.com/duxlabs-dev/dux-greeter.git#tag=v2.2.1
+	source = git+https://github.com/duxlabs-dev/dux-greeter.git#tag=v2.2.2
 	source = git+https://github.com/duxlabs-dev/dux-qml-common
-	sha256sums = aaabc3e21dd62cc2d8da30584c7b377084071791fa840dcc43af4fe10e755a31
+	sha256sums = f6e26f758831ec768070accf1b3353f1647b8eeea1a96fe0bc1485e66b33a5e4
 	sha256sums = SKIP
 
 pkgname = dux-greeter
