@@ -1,0 +1,60 @@
+# Maintainer: gobinath <slgobinathATgmailDOTcom>
+# Contributor: yigits <yigitATyigitseverDOTcom>
+# Contributor: otuva <onralpakinATgmailDOTcom>
+# Contributor: PopeRigby <poperigbyATmailboxDOTorg>
+# Maintainer: ilario <iochesonomeATgmailDOTcom>
+# Maintainer: archisman <apandada1ATgmailDOTcom>
+# Contributor: hashstat <hashstatATyahooDOTcom>
+# Contributor: AircGroup <imartimeATyandexDOTru>
+
+pkgname=safeeyes
+pkgver=3.7.91
+pkgrel=2
+pkgdesc="A Free and Open Source tool for Linux users to reduce and prevent repetitive strain injury (RSI)"
+arch=("any")
+url="https://github.com/slgobinath/safeeyes"
+license=("GPL-3.0-or-later")
+depends=("libnotify"
+         "gtk4"
+         "python-babel"
+         "python-gobject"
+         "python-packaging"
+         "python-xlib")
+makedepends=("git" "gettext" "python-build" "python-installer" "python-setuptools")
+optdepends=("python-pywayland: for Smart Pause plugin in Wayland" "xprintidle: for Smart Pause plugin in X11" "ffmpeg: For playing the audible bell" "python-croniter: for Health Stats plugin" "snixembed: For tray icon support in LXDE/MATE/WMs")
+source=("git+$url.git#tag=v$pkgver")
+sha1sums=('SKIP')
+
+build() {
+    cd "$srcdir/safeeyes"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "$srcdir/safeeyes"
+    python -m installer --destdir="$pkgdir" --prefix=/usr dist/*.whl
+
+    # Copy platform files from site-packages into /usr/share
+    local dest_dir="" resource="" src_path=""
+
+    while read src_path; do
+        resource="${src_path#*/site-packages/safeeyes/platform/}"
+        case "$resource" in
+            *.png)
+                dest_dir=usr/share
+                ;;
+            *.desktop)
+                dest_dir=usr/share/applications
+                ;;
+            *.metainfo.xml)
+                dest_dir=usr/share/metainfo
+                ;;
+            *)
+                echo "error: $src_path: unknown platform file type"
+                exit 1
+                ;;
+        esac
+
+        install -Dm644 "$src_path" "$pkgdir/$dest_dir/$resource"
+    done < <(find "$pkgdir"/usr/lib/python3*/site-packages/safeeyes/platform -type f)
+}
