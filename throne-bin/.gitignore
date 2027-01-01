@@ -1,0 +1,6 @@
+pkg/
+src/
+/*.png
+*.zip
+*.deb
+*.tar.zst
