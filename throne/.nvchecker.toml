@@ -1,0 +1,3 @@
+[throne]
+source = "git"
+git = "https://github.com/throneproj/Throne.git"

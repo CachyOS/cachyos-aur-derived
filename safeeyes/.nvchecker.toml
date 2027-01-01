@@ -1,0 +1,4 @@
+[safeeyes]
+source = "git"
+git = "https://github.com/slgobinath/safeeyes.git"
+prefix = "v"
