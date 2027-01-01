@@ -1,0 +1,4 @@
+[blodo-bin]
+source = "github"
+github = "sogik/blodo"
+use_max_tag = true
