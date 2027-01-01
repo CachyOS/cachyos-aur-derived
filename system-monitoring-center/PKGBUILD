@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=system-monitoring-center
-pkgver=3.6.0
+pkgver=3.7.0
 pkgrel=1
 pkgdesc="Multi-featured system monitor"
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
   'xorg-xrandr: for more accurate screen resolution and refresh rate detection'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2cf233ff6c640a8684ecd2d64ed68ac1ea7faa86c8da24245aa91c819b25200c')
+sha256sums=('a2c355f3d5c6aa5eed08a05c5b161c22dd67f2bb0e92224d739375efc24fc23a')
 
 prepare() {
   cd "$pkgname-$pkgver"
