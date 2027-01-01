@@ -6,6 +6,7 @@ pkgbase = safeeyes
 	arch = any
 	license = GPL3
 	makedepends = git
+	makedepends = gettext
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
