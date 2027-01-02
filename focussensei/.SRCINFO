@@ -1,10 +1,10 @@
 pkgbase = focussensei
 	pkgdesc = Calm, elegant focus timer for CachyOS and KDE Plasma, with idle-aware counting
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/taqialdean/FocusSensei
 	arch = x86_64
-	license = MIT
+	license = GPL-3.0-only
 	makedepends = gcc
 	makedepends = make
 	depends = hicolor-icon-theme
@@ -17,7 +17,7 @@ pkgbase = focussensei
 	optdepends = pipewire-audio: play the bundled chimes through pw-play (recommended on CachyOS)
 	optdepends = libpulse: fallback chime playback through paplay
 	optdepends = libcanberra: fallback chime playback through canberra-gtk-play
-	source = focussensei-1.0.0.tar.gz::https://github.com/taqialdean/FocusSensei/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = bad68c28c3373e6281399dcf47066dcd5229570f1825cd9a6fdb9233052f719b
+	source = focussensei-1.0.1.tar.gz::https://github.com/taqialdean/FocusSensei/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 5fe79efec2e118accfdd7833c7793477f8ee03a9a18b5bab4aeb38056808645a
 
 pkgname = focussensei
