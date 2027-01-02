@@ -6,6 +6,6 @@ Exec=/usr/bin/antigravity %U
 Icon=antigravity
 Type=Application
 StartupNotify=false
-StartupWMClass=Antigravity
+StartupWMClass=antigravity-app
 Categories=Development;Utility;
 MimeType=x-scheme-handler/antigravity;
