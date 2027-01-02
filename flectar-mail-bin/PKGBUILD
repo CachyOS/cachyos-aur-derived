@@ -1,0 +1,32 @@
+# Maintainer: Flectar <https://github.com/flectar>
+
+pkgname=flectar-mail-bin
+_name=${pkgname%-bin}
+pkgver=0.1.0beta.2
+pkgrel=1
+pkgdesc='Native email client with calendars and contacts'
+arch=(x86_64)
+url='https://github.com/flectar/mail'
+license=(AGPL-3.0-only)
+depends=(dbus fontconfig glibc hicolor-icon-theme libgcc libx11 libxcursor libxi
+         libxkbcommon libxkbcommon-x11 wayland xdg-utils)
+optdepends=('org.freedesktop.secrets: store account passwords'
+            'xdg-desktop-portal: native file dialogs'
+            'gnupg: OpenPGP signing and encryption'
+            'krb5: Kerberos sign-in'
+            'vulkan-driver: GPU rendering')
+provides=($_name)
+conflicts=($_name)
+options=(!debug !strip)
+# The release for 0.1.0beta.2 is tagged v0.1.0-beta.2.
+_tag=${pkgver/alpha/-alpha}
+_tag=${_tag/beta/-beta}
+_tag=${_tag/rc/-rc}
+source=("$url/releases/download/v$_tag/$_name-$_tag-linux-x64.deb")
+sha256sums=('61f654b17b7b4efbed23fdcd4e574f9f44318eb125fa4bb55f13f41246eaa9cc')
+
+package() {
+  bsdtar --no-same-owner -xf data.tar.zst -C "$pkgdir"
+  install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
+  ln -s /usr/share/doc/$_name/{LICENSE,LICENSES,THIRD_PARTY_NOTICES.md} "$pkgdir/usr/share/licenses/$pkgname/"
+}
