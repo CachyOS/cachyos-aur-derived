@@ -1,0 +1,4 @@
+[focussensei]
+source = "git"
+git = "https://github.com/taqialdean/FocusSensei.git"
+prefix = "v"
