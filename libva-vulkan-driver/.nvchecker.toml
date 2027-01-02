@@ -1,0 +1,3 @@
+[libva-vulkan-driver]
+source = "manual"
+manual = "0.1.0.r818.g5f8d6b8"
