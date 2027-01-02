@@ -1,0 +1,29 @@
+# Maintainer: Nguyen Ky <nhktmdzhg at google mail>
+pkgname=('fcitx5-lotus')
+pkgver=7.2.0
+pkgrel=1
+pkgdesc="Vietnamese input method for fcitx5"
+arch=('x86_64')
+url="https://github.com/LotusInputMethod/fcitx5-lotus"
+license=('GPL-3.0-or-later')
+makedepends=('cmake' 'extra-cmake-modules' 'gcc' 'git')
+provides=('fcitx5-lotus')
+conflicts=('fcitx5-lotus')
+depends=('acl' 'dbus' 'fcitx5' 'fcitx5-configtool' 'fcitx5-gtk' 'fcitx5-qt' 'libevdev' 'libinput' 'libnotify' 'libx11' 'libxcb' 'hicolor-icon-theme' 'glibc' 'libstdc++' 'libgcc' 'libudev.so' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'wayland')
+source=(
+    "git+https://github.com/LotusInputMethod/fcitx5-lotus.git#tag=v$pkgver"
+)
+sha256sums=('96bb37780bf2a4206c87618ddba0f37ec33af8b1e217598c7c5c46d09a15f4cd')
+
+build() {
+    cd "$srcdir/fcitx5-lotus"
+    cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib . \
+    -DINSTALL_OPENRC=OFF \
+    -DINSTALL_RUNIT=OFF
+    make
+}
+
+package() {
+    cd $pkgname
+    make DESTDIR="$pkgdir" install
+}
