@@ -1,6 +1,6 @@
 pkgbase = mint-x-icons
 	pkgdesc = A mint/metal theme based on mintified versions of Clearlooks Revamp, Elementary and Faenza
-	pkgver = 1.7.5
+	pkgver = 1.8.2
 	pkgrel = 1
 	url = https://github.com/linuxmint/mint-x-icons
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = mint-x-icons
 	depends = gtk-update-icon-cache
 	depends = hicolor-icon-theme
 	options = !strip
-	source = http://packages.linuxmint.com/pool/main/m/mint-x-icons/mint-x-icons_1.7.5.tar.xz
-	sha256sums = 9e7800f500eb9ac89b7e3d503cb499fd01eaa45c8b547417ff1a36ada5a7d48c
+	source = http://packages.linuxmint.com/pool/main/m/mint-x-icons/mint-x-icons_1.8.2.tar.xz
+	sha256sums = 1294e7f36128fba4d6c870be368f43d009b79031bffef6e55d8a83b2f412de1e
 
 pkgname = mint-x-icons

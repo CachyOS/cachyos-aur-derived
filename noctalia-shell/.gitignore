@@ -1,7 +1,0 @@
-# makepkg build artifacts
-src/
-pkg/
-*.pkg.tar.zst
-
-# Source directories
-noctalia-shell/

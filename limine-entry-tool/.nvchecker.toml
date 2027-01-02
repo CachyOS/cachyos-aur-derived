@@ -1,0 +1,3 @@
+[limine-entry-tool]
+source = "git"
+git = "https://gitlab.com/Zesko/limine-entry-tool.git"

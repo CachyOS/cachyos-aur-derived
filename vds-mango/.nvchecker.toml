@@ -1,0 +1,3 @@
+[vds-mango]
+source = "git"
+git = "https://github.com/M0n7y5/vds-mango.git"

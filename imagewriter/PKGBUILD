@@ -2,9 +2,9 @@
 # Contributor: shimi <shimi.chen@gmail.com>
 # Contributor: Dmytro Meleshko <dmytro.meleshko@gmail.com>
 pkgname=imagewriter
-_pkgver=1.10.1432200249.1d253d9-2.25
-pkgver=${_pkgver//-/.}
-pkgrel=1
+pkgver=1.10.1748706892.d72444b
+pkgrel=2
+epoch=1
 pkgdesc="A graphical utility for writing raw disk images & hybrid isos to USB keys"
 arch=('x86_64')
 url="https://github.com/openSUSE/imagewriter"
@@ -14,21 +14,15 @@ depends=(
   'qt5-base'
   'udisks2'
 )
-source=("https://download.opensuse.org/tumbleweed/repo/src-oss/src/$pkgname-${_pkgver}.src.rpm")
-sha256sums=('a09a2557df73e72f757c604a481ac52461c336681159e0e7eded8375bf109627')
-
-prepare() {
-  bsdtar xvf "$pkgname-${_pkgver%-*}.tar.xz"
-
-  cd "$pkgname-${_pkgver%-*}"
-  patch -Np1 -i ../0001-remove-include-sys-sysctl.h.patch
-
-  # Replace calls to deprecated toAscii method with calls to toLatin1
-  find . -type f -exec sed -i 's/toAscii/toLatin1/g' {} \;
-}
+_commit=d72444b40cf68cfe18799525226c5bee10ac1bd5
+source=(
+  # should use git instead or be tag at all instead of hardcoded commit
+  "$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+)
+sha256sums=('59deec2c9858ce744aea7e412971e08e00d5d9122e27421e6e36413e571693ce')
 
 build() {
-  cd "$pkgname-${_pkgver%-*}"
+  cd "$pkgname-$_commit"
   qmake-qt5 \
     QMAKE_CFLAGS="${CFLAGS} -DKIOSKHACK" \
     QMAKE_CXXFLAGS="${CXXFLAGS} -DKIOSKHACK" \
@@ -40,6 +34,6 @@ build() {
 }
 
 package() {
-  cd "$pkgname-${_pkgver%-*}"
+  cd "$pkgname-$_commit"
   make DESTDIR="$pkgdir" install
 }

@@ -1,22 +1,24 @@
 pkgbase = faugus-launcher
-	pkgdesc = A simple and lightweight app for running Windows games using UMU-Launcher
-	pkgver = 2.2.1
+	pkgdesc = A lightweight and minimalist game launcher
+	pkgver = 2.7.4
 	pkgrel = 1
 	url = https://github.com/Faugus/faugus-launcher
 	arch = any
 	license = MIT
+	makedepends = gettext
+	makedepends = git
 	makedepends = meson
 	depends = python-gobject
 	depends = python-requests
 	depends = python-pillow
 	depends = python-vdf
 	depends = python-psutil
-	depends = python-dbus
 	depends = icoextract
 	depends = gtk4
 	depends = libadwaita
 	depends = libmanette
-	source = faugus-launcher-2.2.1.tar.gz::https://github.com/Faugus/faugus-launcher/archive/refs/tags/2.2.1.tar.gz
-	sha256sums = c04d5a97aaa6def91e4980f72958129b9704e5453c8b5b1e73c74a7496b958a2
+	depends = webkitgtk-6.0
+	source = git+https://github.com/Faugus/faugus-launcher.git#tag=2.7.4
+	sha256sums = 0ef5b2d6d42d2298d6c041b80ea1a0611df0910724b89ad346b945a1f1ac88a4
 
 pkgname = faugus-launcher

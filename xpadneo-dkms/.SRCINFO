@@ -1,6 +1,6 @@
 pkgbase = xpadneo-dkms
 	pkgdesc = Advanced Linux Driver for Xbox One Wireless Gamepad
-	pkgver = 0.10.4
+	pkgver = 0.10.6
 	pkgrel = 1
 	url = https://github.com/atar-axis/xpadneo
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = xpadneo-dkms
 	depends = dkms
 	depends = bluez
 	depends = bluez-utils
-	source = xpadneo-v0.10.4.tar.gz::https://github.com/atar-axis/xpadneo/archive/v0.10.4.tar.gz
-	b2sums = 2858e466c5fde7e3d06d878dd7fb695751375e11a112bd3d389f9db5a82ef3ffcc1e3431b213f4807aeb8f05fd4280c7ca2a0a56305b0e984eb9b70df4843735
+	source = xpadneo-v0.10.6.tar.gz::https://github.com/atar-axis/xpadneo/archive/v0.10.6.tar.gz
+	b2sums = 5e89f6ed4e58ff0bcba0ec4874b0f1098f3261f1e43eec67c22c094394b446870cfe5f0327aa183a0209161bb36aee45e2fd1f5ddb803e31ca9be5d2d38637bb
 
 pkgname = xpadneo-dkms

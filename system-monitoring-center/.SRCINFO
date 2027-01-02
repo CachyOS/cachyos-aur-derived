@@ -1,10 +1,12 @@
 pkgbase = system-monitoring-center
 	pkgdesc = Multi-featured system monitor
-	pkgver = 3.4.1
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://github.com/hakandundar34coding/system-monitoring-center
 	arch = any
 	license = GPL-3.0-or-later
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
 	makedepends = meson
 	depends = dmidecode
 	depends = gtk4
@@ -21,7 +23,7 @@ pkgbase = system-monitoring-center
 	optdepends = amdgpu_top: for video engine load on GPU tab and per-process GPU usage, GPU memory columns on Processes tab
 	optdepends = raspberrypi-utils: for physical RAM size, GPU frequency and video memory information on Raspberry Pi devices
 	optdepends = xorg-xrandr: for more accurate screen resolution and refresh rate detection
-	source = system-monitoring-center-3.4.1.tar.gz::https://github.com/hakandundar34coding/system-monitoring-center/archive/refs/tags/v3.4.1.tar.gz
-	sha256sums = abe601aaa8f6a3beea2874292931d8b0bf43ecb17a75f605feb8b4b08b4708e5
+	source = system-monitoring-center-3.7.0.tar.gz::https://github.com/hakandundar34coding/system-monitoring-center/archive/refs/tags/v3.7.0.tar.gz
+	sha256sums = a2c355f3d5c6aa5eed08a05c5b161c22dd67f2bb0e92224d739375efc24fc23a
 
 pkgname = system-monitoring-center

@@ -1,0 +1,74 @@
+# Maintainer: Mahdi Sarikhani <mahdisarikhani@outlook.com>
+# Maintainer: parhelia
+
+pkgname=throne
+pkgver=1.5.1
+pkgrel=1
+pkgdesc="Cross-platform GUI proxy utility (Empowered by sing-box)"
+arch=('i686' 'pentium4' 'x86_64' 'armv7h' 'aarch64' 'loongarch64' 'riscv64')
+url="https://throneproj.github.io"
+license=('GPL-3.0-or-later')
+conflicts=(throne-bin throne-git throne-sysqt-bin)
+depends=('glibc' 'qt6-base' 'wayland')
+makedepends=('cmake' 'gendesk' 'git' 'go' 'lld' 'protobuf' 'qt6-tools' 'vulkan-headers')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/throneproj/Throne/archive/${pkgver}.tar.gz"
+        "${pkgname}.sh"
+        "git+https://github.com/throneproj/routeprofiles.git#branch=rule-set")
+sha256sums=('dd6bafd22942f777e3609af5456ac4f7d300da5600e4bafa22e5a28e48d7d6d5'
+            '73564d84532a5383524e7652a839226a9741afa12b3461430d3ff99521e909c6'
+            'SKIP')
+
+prepare() {
+    mkdir -p build
+    cp routeprofiles/srslist.h build
+
+    gendesk -f -n \
+        --pkgname "${pkgname}" \
+        --pkgdesc "${pkgdesc}" \
+        --name "${pkgname^}" \
+        --categories 'Network'
+
+    cd "${pkgname^}-${pkgver}/core"
+
+    export GOBIN="${srcdir}/bin"
+    export PATH="${PATH}:${GOBIN}"
+    go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
+
+    cd gen
+    protoc -I . --go_out=. --go-grpc_out=. libcore.proto
+}
+
+build() {
+    export INPUT_VERSION="${pkgver}"
+    cmake -B build -S "${pkgname^}-${pkgver}" \
+        -D CMAKE_BUILD_TYPE=Release \
+        -D CMAKE_INSTALL_PREFIX=/usr \
+        -D NKR_PACKAGE=ON \
+        -W no-dev
+    cmake --build build
+
+    cd "${pkgname^}-${pkgver}/core"
+    export CGO_CPPFLAGS="${CPPFLAGS}"
+    export CGO_CFLAGS="${CFLAGS} -fno-lto"
+    export CGO_CXXFLAGS="${CXXFLAGS} -fno-lto"
+    export CGO_LDFLAGS="${LDFLAGS} -fuse-ld=lld -fno-lto"
+
+    source ../script/go_core.sh
+    go build -o "${srcdir}/build" \
+        -trimpath \
+        -buildmode=pie \
+        -mod=readonly \
+        -modcacherw \
+        -ldflags="-linkmode=external ${CORE_LDFLAGS}" \
+        -tags="${CORE_DESKTOP_TAGS},with_naive_outbound"
+}
+
+package() {
+    install -Dm755 build/Throne{,Core} -t "${pkgdir}/usr/lib/${pkgname}"
+    install -Dm755 "${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+    install -Dm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
+
+    cd "${pkgname^}-${pkgver}"
+    install -Dm644 res/public/Throne.png "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
+}

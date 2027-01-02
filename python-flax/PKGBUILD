@@ -1,0 +1,55 @@
+# Maintainer: Daniel Bershatsky <d.bershatsky2@skoltech.ru> (aur.archlinux.org/account/daskol)
+# Contributor: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
+
+pkgname=python-flax
+_pkgname=${pkgname#python-}
+pkgver=0.12.12
+pkgrel=1
+pkgdesc='A neural network library and ecosystem for JAX designed for flexibility'
+arch=('any')
+url='https://github.com/google/flax'
+license=('Apache-2.0')
+groups=('jax')
+depends=(
+    'python-jax'
+    'python-msgpack'
+    'python-numpy'
+    'python-optax'
+    'python-orbax-checkpoint'
+    'python-rich'
+    'python-tensorstore'
+    'python-treescope'
+    'python-typing_extensions'
+    'python-yaml'
+)
+makedepends=('python-build' 'python-installer' 'python-setuptools'
+             'python-setuptools-scm' 'python-wheel')
+optdepends=(
+    'python-matplotlib: Export to TensorBoard.'
+    'tensorboard: TensorBoard visualization and logging.'
+)
+source=("flax-$pkgver.tar.gz::https://github.com/google/flax/archive/refs/tags/v${pkgver}.tar.gz"
+        'python-flax.diff')
+sha256sums=('d03f7e78e1608596f2dc963e836bd6eb9ef2ceab9761f072eb9f4109ebaadbd1'
+            '3b769ed13cab8ee6374ccd85089da7c0ab9a11faeb79ad050aa640b52328742a')
+
+prepare() {
+    cd $_pkgname-$pkgver
+    patch -p 1 -i../python-flax.diff
+}
+
+build() {
+    python -m build -nw $_pkgname-$pkgver
+}
+
+check() {
+    cd $_pkgname-$pkgver
+    PYTHONPATH=$PWD python -c 'import flax'
+}
+
+package() {
+    cd $_pkgname-$pkgver
+    install -Dm 644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    python -m installer --compile-bytecode=1 --destdir=$pkgdir \
+        dist/$_pkgname-$pkgver*.whl
+}

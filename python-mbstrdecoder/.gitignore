@@ -1,0 +1,11 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!LICENSE
+!LICENSES
+!PKGBUILD
+!REUSE.toml
+!.SRCINFO

@@ -1,0 +1,3 @@
+[python-cssutils]
+source = "pypi"
+pypi = "cssutils"

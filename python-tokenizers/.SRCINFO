@@ -1,0 +1,26 @@
+pkgbase = python-tokenizers
+	pkgdesc = Fast State-of-the-Art Tokenizers optimized for Research and Production
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/huggingface/tokenizers
+	arch = x86_64
+	arch = aarch64
+	arch = i686
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-numpy
+	checkdepends = python-datasets
+	makedepends = python-maturin
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-huggingface-hub
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
+	options = !lto
+	source = tokenizers-1.0.1.tar.gz::https://github.com/huggingface/tokenizers/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 6dc5738cc23d1ca13034e50cd2c7d8c3d272340ea60bb84ca8dfa1e5ca4aca55
+
+pkgname = python-tokenizers

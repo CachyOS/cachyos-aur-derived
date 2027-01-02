@@ -1,0 +1,22 @@
+pkgbase = xdm-app
+	pkgdesc = Xtreme Download Manager: download manager with multiple browser integrations
+	pkgver = 9.0.13
+	pkgrel = 1
+	epoch = 1
+	url = https://xtremedownloadmanager.com/
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = jdk25-openjdk
+	makedepends = maven
+	makedepends = git
+	depends = java-runtime>=25
+	depends = hicolor-icon-theme
+	depends = bash
+	conflicts = xdman
+	replaces = xdman
+	source = git+https://github.com/subhra74/xdm.git#tag=9.0.13
+	source = xdm-app.sh
+	b2sums = 19f4055d35d5d4efa257e33b467dac655fd95f79972daaf9c3c50b526604ea12d89111c407f47755c6cc657ac7e557a44b4d870a0ef7100ff9c2f2201946c649
+	b2sums = 5e4b6b7e36b6387616def14aa3db37871c06cf22c0075ac72c2b9ca5457723d2e6b740e22086cdd14841969e37c73679cd470f54aec0959ee903ce88b971c2ca
+
+pkgname = xdm-app

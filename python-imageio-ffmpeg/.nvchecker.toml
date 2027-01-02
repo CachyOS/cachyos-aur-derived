@@ -1,0 +1,3 @@
+[python-imageio-ffmpeg]
+source = "pypi"
+pypi = "imageio-ffmpeg"

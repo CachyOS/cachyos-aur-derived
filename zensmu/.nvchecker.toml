@@ -1,0 +1,4 @@
+[zensmu]
+source = "git"
+git = "https://github.com/brauliobo/zensmu.git"
+prefix = "v"

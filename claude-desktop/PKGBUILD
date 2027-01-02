@@ -1,7 +1,7 @@
 # Maintainer: Kevin <github@kev314.dev>
 
 pkgname=claude-desktop
-pkgver=1.40609.0
+pkgver=20.12914.0
 pkgrel=1
 pkgdesc="Official Claude AI desktop app from Anthropic"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,8 @@ depends=('alsa-lib'
          'cairo'
          'dbus'
          'expat'
-         'gcc-libs'
+         'libgcc'
+         'libstdc++'
          'glib2'
          'glibc'
          'gtk3'
@@ -47,9 +48,11 @@ depends_x86_64=('qemu-system-x86' 'edk2-ovmf')
 depends_aarch64=('qemu-system-aarch64' 'edk2-aarch64')
 
 # recommended from .deb
-optdepends=('gnome-keyring: credential storage via Secret Service (GNOME)'
+optdepends=('bubblewrap: sandboxing for built-in Claude Code sessions'
+            'gnome-keyring: credential storage via Secret Service (GNOME)'
             'kwallet: credential storage (KDE Plasma)'
             'libayatana-appindicator: system tray icon'
+            'libpipewire: screen sharing on Wayland'
             'xdg-desktop-portal-gtk: portal backend for GTK desktops'
             'xdg-desktop-portal-kde: portal backend for KDE Plasma')
 options=('!strip' '!debug')
@@ -57,8 +60,8 @@ options=('!strip' '!debug')
 _baseurl="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop"
 source_x86_64=("${_baseurl}/${pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${_baseurl}/${pkgname}_${pkgver}_arm64.deb")
-sha256sums_x86_64=('a96e96ff8eb4d4d7ffa785aba7fc23f8684b12ac83ed2ef4060f0f09f4177a98')
-sha256sums_aarch64=('c97e1aa0cd49437054b161bced1fea2ebfae60453e616d5b73524a9146421773')
+sha256sums_x86_64=('eba23f1f2c15e93b358158a7f6a74507b865f77c7aabdd56d8d7aecab01f06ba')
+sha256sums_aarch64=('af7de212e15b2a93118597d3c046428ec3433d68395f4643a5fcb0294fe0db14')
 
 package() {
   tar -xf data.tar.xz -C "$pkgdir"
@@ -75,6 +78,27 @@ package() {
     install -d "$pkgdir/usr/share/edk2"
     ln -s x64/OVMF_CODE.4m.fd "$pkgdir/usr/share/edk2/OVMF_CODE_4M.fd"
     ln -s x64/OVMF_VARS.4m.fd "$pkgdir/usr/share/edk2/OVMF_VARS_4M.fd"
+  fi
+
+  # The .deb's postinst copies these into place. On Arch they only need to be
+  # packaged: shared-mime-info's pacman hook refreshes the MIME cache, and the
+  # search provider and D-Bus service files are read from these paths directly.
+  local _res="$pkgdir/usr/lib/claude-desktop/resources"
+
+
+  # Shared MIME types for .mcpb, .dxt and .skill
+  install -Dm644 "$_res/linux-mime/com.anthropic.Claude.xml" \
+    "$pkgdir/usr/share/mime/packages/com.anthropic.Claude.xml"
+
+  # GNOME Shell search provider
+  install -Dm644 "$_res/gnome-search-provider/com.anthropic.Claude.search-provider.ini" \
+    "$pkgdir/usr/share/gnome-shell/search-providers/com.anthropic.Claude.search-provider.ini"
+  install -Dm644 "$_res/gnome-search-provider/com.anthropic.Claude.SearchProvider.service" \
+    "$pkgdir/usr/share/dbus-1/services/com.anthropic.Claude.SearchProvider.service"
+
+  # `ccd` terminal launcher, only when the build ships it (as the .deb's postinst does)
+  if [[ -x "$_res/bin/ccd" ]]; then
+    ln -s ../lib/claude-desktop/resources/bin/ccd "$pkgdir/usr/bin/ccd"
   fi
 
   install -Dm644 "$pkgdir/usr/share/doc/claude-desktop/copyright" \

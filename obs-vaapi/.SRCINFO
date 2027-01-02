@@ -1,7 +1,7 @@
 pkgbase = obs-vaapi
 	pkgdesc = OBS Studio VAAPI support via GStreamer
 	pkgver = 0.4.2
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/fzwoch/obs-vaapi
 	arch = i686
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = obs-vaapi
 	license = GPL2
 	makedepends = git
 	makedepends = meson
+	makedepends = simde
 	depends = obs-studio
 	depends = gst-plugins-base-libs
 	depends = gst-plugin-va

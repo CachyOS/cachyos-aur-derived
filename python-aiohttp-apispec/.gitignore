@@ -1,0 +1,9 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!3b4d08ea.patch
+!PKGBUILD
+!.SRCINFO

@@ -1,0 +1,10 @@
+# Ignore everything
+/*
+
+# But not these files...
+!.gitignore
+!.nvchecker.toml
+!LICENSE
+!PKGBUILD
+!python-orbax-checkpoint.diff
+!.SRCINFO

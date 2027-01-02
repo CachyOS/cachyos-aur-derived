@@ -1,6 +1,6 @@
 pkgbase = ungoogled-chromium-bin
 	pkgdesc = A lightweight approach to removing Google web service dependency
-	pkgver = 151.0.7922.173
+	pkgver = 159.0.8154.58
 	pkgrel = 1
 	url = https://github.com/ungoogled-software/ungoogled-chromium
 	arch = x86_64
@@ -9,7 +9,6 @@ pkgbase = ungoogled-chromium-bin
 	depends = at-spi2-core
 	depends = cairo
 	depends = dbus
-	depends = desktop-file-utils
 	depends = expat
 	depends = glib2
 	depends = glibc
@@ -45,6 +44,8 @@ pkgbase = ungoogled-chromium-bin
 	depends = brotli
 	depends = libjpeg-turbo
 	depends = openh264
+	depends = simdutf
+	depends = highway
 	depends = dav1d
 	depends = flac
 	depends = libdrm
@@ -53,7 +54,7 @@ pkgbase = ungoogled-chromium-bin
 	depends = libwebp
 	depends = minizip
 	depends = opus
-	depends = libxslt
+	depends = double-conversion
 	depends = harfbuzz
 	depends = freetype2
 	optdepends = pipewire: WebRTC desktop sharing under Wayland
@@ -62,11 +63,11 @@ pkgbase = ungoogled-chromium-bin
 	optdepends = qt6-base: Qt support
 	optdepends = org.freedesktop.secrets: password storage backend on GNOME, KDE and Xfce
 	optdepends = upower: Battery Status API support
-	provides = chromium=151.0.7922.173
-	provides = chromedriver=151.0.7922.173
+	provides = chromium=159.0.8154.58
+	provides = chromedriver=159.0.8154.58
 	conflicts = chromium
 	conflicts = chromedriver
-	source = https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/151.0.7922.173-1/ungoogled-chromium-151.0.7922.173-1-x86_64.pkg.tar.zst
-	sha256sums = f23eb52de5329e49869e498329ca89c6d92b192cd018bd0c5547bac4a2b87dab
+	source = upstream.tar.zst::https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/159.0.8154.58-1/ungoogled-chromium-159.0.8154.58-1-x86_64.pkg.tar.zst
+	sha256sums = 2569bc9c417134d4d540ef798b77ddbc3ea751a98f865191bd080288e0f71451
 
 pkgname = ungoogled-chromium-bin

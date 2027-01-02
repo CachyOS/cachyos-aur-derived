@@ -1,4 +1,4 @@
 ["speedtest++"]
-source = "git"
-git = "https://github.com/taganaka/SpeedTest.git"
-prefix = "v"
+source = "aur"
+aur = "speedtest++"
+strip_release = true

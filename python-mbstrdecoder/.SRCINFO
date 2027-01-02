@@ -1,0 +1,17 @@
+pkgbase = python-mbstrdecoder
+	pkgdesc = Multi-byte character string decoder
+	pkgver = 1.1.5
+	pkgrel = 1
+	url = https://github.com/thombashi/mbstrdecoder
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-faker
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools-scm
+	depends = python-chardet
+	source = python-mbstrdecoder-1.1.5.tar.gz::https://github.com/thombashi/mbstrdecoder/archive/v1.1.5.tar.gz
+	sha256sums = d8e70e4242dfdba102ea63bfb6633a93a86d2cff9fe1ecebf4e951597b2046a2
+
+pkgname = python-mbstrdecoder

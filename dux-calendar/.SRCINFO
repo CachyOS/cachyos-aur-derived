@@ -1,0 +1,22 @@
+pkgbase = dux-calendar
+	pkgdesc = Calendar with local, Google, Microsoft, CalDAV and iCloud support, built on the Dux Qt runtime
+	pkgver = 2.2.2
+	pkgrel = 1
+	url = https://github.com/duxlabs-dev/dux-calendar
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	depends = dux-qt-runtime
+	depends = glibc
+	depends = hicolor-icon-theme
+	provides = dcal=2.2.2
+	conflicts = dux-calendar-git
+	conflicts = dux-calendar-bin
+	source = git+https://github.com/duxlabs-dev/dux-calendar.git#tag=v2.2.2
+	source = git+https://github.com/duxlabs-dev/dux-qml-common
+	sha256sums = 513ae875584b7474e2bd0d113fc957bfc96d5b81b63c123cb04998b7fa6edc32
+	sha256sums = SKIP
+
+pkgname = dux-calendar

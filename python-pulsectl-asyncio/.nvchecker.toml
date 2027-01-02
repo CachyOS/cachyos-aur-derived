@@ -1,0 +1,3 @@
+[python-pulsectl-asyncio]
+source = "pypi"
+pypi = "pulsectl-asyncio"

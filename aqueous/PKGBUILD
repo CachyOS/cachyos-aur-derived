@@ -1,0 +1,160 @@
+# Maintainer: Zoey Bauer <zoey.erin.bauer@gmail.com>
+# Maintainer: Caroline Snyder <hirpeng@gmail.com>
+pkgname=aqueous
+pkgbase=aqueous
+pkgver=1.8.1
+pkgrel=1
+pkgdesc="Aqueous single-process Wayland compositor"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Seafoam-Labs/Aqueous"
+license=('GPL-3.0-only' 'MIT' '0BSD' 'CC-BY-SA-4.0')
+depends=('freetype2' 'wayland' 'libpng' 'gtk4' 'jq' 'libxkbcommon' 'libinput'
+         'pixman' 'libdrm' 'libevdev'
+         'dms-shell' 'brightnessctl' 'playerctl' 'libdecor' 'grim' 'slurp' 'xorg-xwayland'
+         'xdg-desktop-portal' 'pipewire-audio' 'wireplumber' 'libinih' 'wl-clipboard'
+         'xdg-desktop-portal-gtk' 'libnotify' 'glib2' 'fontconfig'
+         # uwsm manages the session lifecycle (env export, graphical-session.target,
+         # clean teardown). The aqueous.desktop session entry execs `uwsm start`.
+         'uwsm'
+         'mesa' 'systemd-libs' 'seatd' 'libdisplay-info' 'libliftoff'
+         'lcms2' 'vulkan-icd-loader' 'vulkan-mesa-layers'
+         'libxcb' 'xcb-util-errors' 'xcb-util-wm' 'xcb-util-renderutil')
+makedepends=('python' 'shaderc' 'clang' 'lld' 'llvm'
+             'git' 'curl' 'patch' 'scdoc' 'wayland-protocols>=1.50' 'pkgconf' 'patchelf'
+             'meson' 'ninja' 'glslang' 'vulkan-headers' 'hwdata' 'zig>=0.17.1')
+# Helper integration checks exercise org.gnome.desktop.interface via gsettings.
+checkdepends=('libarchive' 'ripgrep' 'qt6-declarative' 'gsettings-desktop-schemas')
+optdepends=('greetd-dms-greeter-bin: recommended display manager / login greeter'
+            'greetd: alternative minimal login manager for tuigreet'
+            'ghostty: recommended terminal emulator'
+            'nemo: recommended file manager'
+            'firefox: web browser'
+            'qt5ct: synchronize the Aqueous desktop font with Qt 5 applications'
+            'qt6ct: synchronize the Aqueous desktop font with Qt 6 applications')
+conflicts=('aqueous-git' 'aqueous-bin' 'aqueous-git-intel' 'aqueous-git-dms')
+install=aqueous.install
+backup=('etc/xdg/aqueous/session.toml' 'etc/xdg/aqueous/wm.toml'
+        'etc/xdg/aqueous/outputs.toml' 'etc/xdg/aqueous/input.toml'
+        'etc/xdg/aqueous/layout.toml' 'etc/xdg/aqueous/rules.toml'
+        'etc/xdg/uwsm/env-aqueous' 'etc/xdg/xdg-desktop-portal-aqueous/config'
+        'etc/xdg/menus/aqueous-applications.menu')
+source=(
+    "aqueous::git+${url}.git#tag=v${pkgver}"
+    "wlroots-0.20.3.tar.gz::https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.3/wlroots-0.20.3.tar.gz"
+    "xdg-desktop-portal-wlr-0.8.4.tar.gz::https://github.com/emersion/xdg-desktop-portal-wlr/archive/refs/tags/v0.8.4.tar.gz"
+)
+noextract=(wlroots-0.20.3.tar.gz)
+sha256sums=('66a56d6aeb97a45fbf6202b407bb5739edcab768f9855964eacf7d4570c22ebb'
+            '5824878b5fde4092656406ff9aa95057329ad4ab62b8e3b346e7afbe6137379f'
+            '3122966d46ab108f505525bcb2498f9121b446ee8438fbfceb73a7a1fa1ad400')
+
+prepare() {
+    patch --fuzz=0 -d "$srcdir/xdg-desktop-portal-wlr-0.8.4" -Np1 \
+        -i "$srcdir/aqueous/packaging/portal/0001-rename-backend-for-aqueous.patch"
+
+    # The private wlroots build prefix must not become a cursor search path.
+    sed -i 's|--libdir=lib |--libdir=lib -Dicon_directory=/usr/share/icons |' \
+        "$srcdir/aqueous/compositor/scripts/build-wlroots-render-hook.sh"
+
+    # Use the packaged Wayland screenshot tools in place of grabit.
+    sed -i -e 's@grabit --fullscreen --copy@grim - | wl-copy --type image/png@' \
+           -e 's@grabit --copy@geometry=$(slurp) \&\& grim -g "$geometry" - | wl-copy --type image/png@' \
+           "$srcdir/aqueous/packaging/components/session-runtime.sh"
+}
+
+build() {
+    export ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global"
+    zig build --build-file "$srcdir/aqueous/settingsApplication/build.zig" \
+        -Dcpu=baseline -Doptimize=safe --prefix "$srcdir/aqueous-config-dist"
+    zig build --build-file "$srcdir/aqueous/aqueous-portal-picker/build.zig" \
+        -Dcpu=baseline -Doptimize=safe --prefix "$srcdir/aqueous-picker-dist"
+
+    msg2 "Building Aqueous compositor..."
+    cd "$srcdir/aqueous/compositor"
+    AQUEOUS_WLROOTS_CACHE_DIR="$srcdir" scripts/build-wlroots-render-hook.sh
+    PKG_CONFIG_PATH="$PWD/.deps/wlroots-render-hook/lib/pkgconfig" \
+        zig build -Dcpu=baseline -Doptimize=safe -Dxwayland -Dllvm \
+        -Dman-pages=true -Dversion-string="$pkgver" --prefix "$srcdir/aqueous-dist" install
+
+    msg2 "Building bundled xdg-desktop-portal-aqueous 0.8.4..."
+    sh "$srcdir/aqueous/packaging/portal/build-aqueous-portal.sh" \
+        "$srcdir/xdg-desktop-portal-wlr-0.8.4" \
+        "$srcdir/aqueous-portal-build" \
+        "$srcdir/aqueous-portal-dist"
+    msg2 "Building DMS portal chooser..."
+    zig build --build-file "$srcdir/aqueous/packaging/portal/bridge/build.zig" \
+        -Dcpu=baseline -Doptimize=safe --prefix "$srcdir/aqueous-portal-chooser-dist"
+}
+
+check() {
+    ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global" \
+        zig build --build-file "$srcdir/aqueous/settingsApplication/build.zig" \
+        test test-driver --prefix "$srcdir/aqueous-config-tests"
+    AQUEOUS_CONFIG_BINARY="$srcdir/aqueous-config-dist/bin/aqueous-config" \
+    AQUEOUSCTL_BINARY="$srcdir/aqueous-dist/bin/aqueousctl" \
+        "$srcdir/aqueous/settingsApplication/tests/test-packaging.sh"
+    "$srcdir/aqueous/settingsApplication/tests/test-backend.sh" \
+        "$srcdir/aqueous-config-tests/bin/aqueous-backend-test" \
+        "$srcdir/aqueous-config-dist/bin/aqueous-config"
+
+    python3 "$srcdir/aqueous/packaging/tests/test-dms-git-packaging.py"
+    bash "$srcdir/aqueous/packaging/tests/test-components.sh"
+    # aqueousctl and its protocol/manual are one feature: reject a partial
+    # install tree before package() copies it into the package image.
+    local required=(
+        bin/aqueous
+        bin/aqueous-activity-launch
+        bin/aqueousctl
+        lib/aqueous/libwlroots-0.20.so
+        share/man/man1/aqueousctl.1
+        share/aqueous-protocols/stable/aqueous-window-info-v1.xml
+    )
+    local path
+    for path in "${required[@]}"; do
+        if [[ ! -e "$srcdir/aqueous-dist/$path" ]]; then
+            error "build output is missing required file: $path"
+            return 1
+        fi
+    done
+    if [[ ! -x "$srcdir/aqueous-portal-dist/usr/lib/aqueous/xdg-desktop-portal-aqueous" ]]; then
+        error "build output is missing required portal backend"
+        return 1
+    fi
+    cmp "$srcdir/aqueous-dist/lib/aqueous/libwlroots-0.20.so" \
+        "$srcdir/aqueous/compositor/.deps/wlroots-render-hook/lib/libwlroots-0.20.so"
+    readelf -d "$srcdir/aqueous-dist/bin/aqueous" |
+        grep -F '$ORIGIN/../lib/aqueous' >/dev/null
+    if readelf -d "$srcdir/aqueous-dist/bin/aqueous" |
+        grep -i 'scenefx' >/dev/null; then
+        error "compositor still links SceneFX"
+        return 1
+    fi
+
+    "$srcdir/aqueous/packaging/tests/test-portal-chooser.sh" \
+        "$srcdir/aqueous-portal-chooser-dist/bin/aqueous-dms-portal-chooser"
+    "$srcdir/aqueous/packaging/tests/test-portal-packaging.sh" \
+        "$srcdir/aqueous-portal-dist/usr/lib/aqueous/xdg-desktop-portal-aqueous"
+}
+
+package() {
+    # The upstream installer needs a separate empty directory for each component.
+    local stage component
+    stage=$(mktemp -d "$srcdir/aqueous-stage.XXXXXXXX")
+    for component in core session portal integration-dms; do
+        AQUEOUS_COMPOSITOR_DIST="$srcdir/aqueous-dist" \
+        AQUEOUS_CONFIG_BINARY="$srcdir/aqueous-config-dist/bin/aqueous-config" \
+        AQUEOUS_PICKER_BINARY="$srcdir/aqueous-picker-dist/bin/aqueous-portal-picker" \
+        AQUEOUS_PORTAL_BINARY="$srcdir/aqueous-portal-dist/usr/lib/aqueous/xdg-desktop-portal-aqueous" \
+        AQUEOUS_PORTAL_LICENSE="$srcdir/xdg-desktop-portal-wlr-0.8.4/LICENSE" \
+        AQUEOUS_PORTAL_CHOOSER_BINARY="$srcdir/aqueous-portal-chooser-dist/bin/aqueous-dms-portal-chooser" \
+            DESTDIR="$stage/$component" PREFIX=/usr \
+            "$srcdir/aqueous/packaging/stage-component.sh" "$component"
+        cp -a "$stage/$component/." "$pkgdir/"
+    done
+
+    # Keep DMS as the default unless the user selects another session.
+    printf 'version = 1\nshell = "dms"\n' > "$pkgdir/etc/xdg/aqueous/session.toml"
+
+    # Zig adds the build tree alongside the private library directory.
+    patchelf --set-rpath '$ORIGIN/../lib/aqueous' "$pkgdir/usr/bin/aqueous"
+}

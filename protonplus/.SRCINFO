@@ -1,6 +1,6 @@
 pkgbase = protonplus
 	pkgdesc = A modern compatibility tools manager
-	pkgver = 0.6.5
+	pkgver = 0.6.10
 	pkgrel = 1
 	url = https://github.com/Vysp3r/ProtonPlus
 	arch = x86_64
@@ -15,8 +15,9 @@ pkgbase = protonplus
 	depends = libgee
 	depends = libsoup3
 	depends = libnotify
+	depends = libyaml
 	depends = sdl3
-	source = protonplus-0.6.5.tar.gz::https://github.com/Vysp3r/ProtonPlus/archive/refs/tags/v0.6.5.tar.gz
-	sha256sums = e0ece0fa3388c9fd72b617cabc8bc9e64846ccaa1e025aa94d83c1a94ca8a8a0
+	source = protonplus-0.6.10.tar.gz::https://github.com/Vysp3r/ProtonPlus/archive/refs/tags/v0.6.10.tar.gz
+	sha256sums = cbc7ab2235d60ccc32aa17680aeb98ebba27a59519eb464b78b3237931a1be0f
 
 pkgname = protonplus

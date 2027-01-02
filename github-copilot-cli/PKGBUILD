@@ -6,8 +6,8 @@ _npmmodule=@github/copilot
 pkgname=github-copilot-cli
 _pkgexec=copilot
 
-pkgver=1.0.82
-pkgrel=1
+pkgver=1.0.129
+pkgrel=2
 
 pkgdesc="GitHub Copilot CLI brings the power of Copilot coding agent directly to your terminal."
 
@@ -19,7 +19,7 @@ arch=("x86_64")
 license=("LicenseRef-GitHub-Copilot")
 
 conflicts=("${pkgname%%-cli}" "${pkgname}-legacy")
-depends=("glibc" "gcc-libs" "nodejs" "glib2" "libsecret")
+depends=("glibc" "libgcc" "libstdc++" "nodejs" "glib2" "libsecret")
 replaces=("${pkgname%%-cli}")
 makedepends=("npm" "jq")
 provides=("${_pkgexec}")
@@ -30,8 +30,8 @@ source=("https://registry.npmjs.org/${_npmmodule}/-/copilot-${pkgver}.tgz"
 		"CHANGELOG-${pkgver}.md::${_urlraw}/changelog.md")
 noextract=("copilot-${pkgver}.tgz")
 
-b2sums=('41c8306b58a142afe162bad9822b150babb0f3903fe7392aa7106fcb0ffce4483c0a2ebda8bb1d2036199deb52dc83d9a0e9408b8e11f7b0bc2a8f57c6841425'
-        '5d2dfc870356f83b9b890d351b21bc9339100b0bfdce405ee77751e934dbeab0f8656f5eee85119a06aa3b01dcf3c91224ce28c24ff318eb1b13fdb6082037cd')
+b2sums=('a867072b1d32761d8e19a5f1cf8431e8f07e2cd3fbda8534d7a57bffb45669d7ec7bf8252a497d6862e542fdf23bee182d9ee37e9f3f6004825db85f8bd9d838'
+        'ac3c836f1b6058771d928b21a5fcde867b1614feedc5c07bccc265e3e9474b9c278b5682de906d6c3fa0ca1b2ee356218f89981d6a44c82d663b24fdc60b0c3b')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {

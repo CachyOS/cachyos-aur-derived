@@ -1,0 +1,3 @@
+[python-optax]
+source = "pypi"
+pypi = "optax"

@@ -1,0 +1,16 @@
+pkgbase = netbird
+	pkgdesc = WireGuard-based overlay network: client
+	pkgver = 0.86.1
+	pkgrel = 1
+	url = https://github.com/netbirdio/netbird
+	install = netbird.install
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = go
+	depends = glibc
+	optdepends = resolvconf: Private DNS
+	replaces = wiretrustee
+	source = netbird-0.86.1.tar.gz::https://github.com/netbirdio/netbird/archive/refs/tags/v0.86.1.tar.gz
+	sha256sums = 86c480dff8c23c5cf39f7341a8cf8871ac9ec0fe953b8f470ec8cdb250598741
+
+pkgname = netbird

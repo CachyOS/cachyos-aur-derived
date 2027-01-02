@@ -1,3 +1,4 @@
 [ttf-comfortaa]
-source = "git"
-git = "https://github.com/googlefonts/comfortaa.git"
+source = "aur"
+aur = "ttf-comfortaa"
+strip_release = true

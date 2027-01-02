@@ -1,0 +1,3 @@
+[python-tokenizers]
+source = "pypi"
+pypi = "tokenizers"

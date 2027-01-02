@@ -1,0 +1,5 @@
+[nvidia-580xx-settings]
+# Stay on the 580 legacy branch, in step with nvidia-580xx-utils.
+source = "git"
+git = "https://github.com/NVIDIA/nvidia-settings.git"
+include_regex = '580\.\d+\.\d+'

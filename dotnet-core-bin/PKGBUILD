@@ -10,11 +10,11 @@ pkgname=(
   'dotnet-targeting-pack-bin'
   'aspnet-targeting-pack-bin'
  )
-pkgver=10.0.9.sdk301
-_runtimever=10.0.9
-_sdkver=10.0.301
-_short_ver=10.0
-pkgrel=1
+pkgver=11.0.0.sdk100
+_runtimever=11.0.0
+_sdkver=11.0.100
+_short_ver=11.0
+pkgrel=2
 arch=('x86_64' 'armv7h' 'aarch64')
 url='https://www.microsoft.com/net/core'
 license=('MIT')
@@ -24,16 +24,17 @@ source_armv7h=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet
 source_aarch64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet-sdk-${_sdkver}-linux-arm64.tar.gz")
 source_x86_64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet-sdk-${_sdkver}-linux-x64.tar.gz")
 sha512sums=('768151c7179fb6a126b3de9cae01e363e8894f6fab384b1e2c5066c2adca4578638983b1b62aea10dd18045e6d6e8f8ea13280481134de94f004a118919b2c06')
-sha512sums_armv7h=('0f7542b0c780a93f7dc6d03c1a09f1cc358781c9ab78d736751a8e6e62e39037e6fa06fe9533b09fd8cb21b756b60a80fd88072017125144860768f0d2df6d4b')
-sha512sums_aarch64=('4ee438b363cb8468930d50b6bdc738a375e2f33b25bfd0c8dcb55853dda7f0fb187693e0f49dfc31556e68320b961a50dcf3b74c1f25abe3a5bd916db607db99')
-sha512sums_x86_64=('cfbeec3a3a1d3ad3e168e37a77c4cc26c23125acd84a86d014047da3ecffce4c368a9acac4d7c950a047fa3d98989ce8aea69f8e5842cb6d330e8911e1c335a7')
+sha512sums_x86_64=('1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c')
+sha512sums_armv7h=('2830e5cccf152a2b2a726580f1d99799b01ba413798f362eecaea1cd0a10535da6f5a68b3477db8972564e63f7fad350bb940ba345041fd037e9a6e0e0f94351')
+sha512sums_aarch64=('cfa248bb1377606e868602fb5b4d66fa16b7546156593937d1982f7f2142e6ded76d71c4a26efdab99f87c46ab40c3c672ab1b57ef7fa25449efe5b140a55af4')
 
 package_dotnet-host-bin() {
   pkgdesc='A generic driver for the .NET Core Command Line Interface (binary)'
   provides=("dotnet-host" "dotnet-host=${_runtimever}")
   conflicts=('dotnet-host')
   depends=(
-    'gcc-libs'
+    'libgcc'
+    'libstdc++'
     'glibc'
   )
 
@@ -50,7 +51,8 @@ package_dotnet-runtime-bin() {
   pkgdesc='The .NET Core runtime (binary)'
   depends=(
   	"dotnet-host>=${_runtimever}"
-    'gcc-libs'
+    'libgcc'
+    'libstdc++'
     'glibc'
     'icu'
     'libunwind'
@@ -81,7 +83,8 @@ package_dotnet-sdk-bin() {
   pkgdesc='The .NET Core SDK (binary)'
   depends=(
     'glibc'
-    'gcc-libs'
+    'libgcc'
+    'libstdc++'
     'dotnet-runtime-bin'
     'dotnet-targeting-pack-bin'
     'aspnet-runtime-bin'

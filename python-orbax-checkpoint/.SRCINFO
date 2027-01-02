@@ -1,0 +1,36 @@
+pkgbase = python-orbax-checkpoint
+	pkgdesc = Common utility libraries for JAX users (checkpoint).
+	pkgver = 0.12.13
+	pkgrel = 1
+	url = https://github.com/google/orbax
+	arch = any
+	groups = jax
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-flit-core
+	makedepends = python-installer
+	depends = python-absl
+	depends = python-aiofiles
+	depends = python-etils
+	depends = python-humanize
+	depends = python-jax>=0.6.0
+	depends = python-msgpack
+	depends = python-nest-asyncio
+	depends = python-numpy
+	depends = python-protobuf
+	depends = python-psutil
+	depends = python-simplejson
+	depends = python-tensorstore
+	depends = python-typing_extensions
+	depends = python-uvloop
+	depends = python-yaml
+	optdepends = python-orbax-export: Serialization JAX to TensorFlow Saved Models
+	optdepends = python-prometheus-client: Expose telemetry to Prometheus
+	conflicts = python-orbax
+	replaces = python-orbax
+	source = orbax-checkpoint-0.12.13.tar.gz::https://github.com/google/orbax/archive/refs/tags/v0.12.13.tar.gz
+	source = python-orbax-checkpoint.diff
+	sha256sums = 28de638c93debdbd26b05fd9d0b9d2bba40d55596c4b1b431952956045e448fb
+	sha256sums = SKIP
+
+pkgname = python-orbax-checkpoint

@@ -1,0 +1,5 @@
+[wordcraft]
+source = "github"
+github = "storytold/wordcraft"
+use_latest_release = true
+prefix = "v"

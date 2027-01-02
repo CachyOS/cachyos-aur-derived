@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-dash-to-dock
 	pkgdesc = Move the dash out of the overview transforming it in a dock
-	pkgver = 105
+	pkgver = 111
 	pkgrel = 1
 	epoch = 1
 	url = https://micheleg.github.io/dash-to-dock/
@@ -10,7 +10,7 @@ pkgbase = gnome-shell-extension-dash-to-dock
 	makedepends = git
 	makedepends = sassc
 	depends = gnome-shell
-	source = git+https://github.com/micheleg/dash-to-dock.git#commit=b1478f10a3fca9eaa5dc9d2f9907c20427e269f6
-	sha256sums = SKIP
+	source = git+https://github.com/micheleg/dash-to-dock.git#tag=extensions.gnome.org-v111
+	sha256sums = 42b7d3b1d562c33e33c4fc2f71447d8fdc228e8e54dc3d6ac847528890b39285
 
 pkgname = gnome-shell-extension-dash-to-dock

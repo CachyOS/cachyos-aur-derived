@@ -1,0 +1,27 @@
+pkgbase = safeeyes
+	pkgdesc = A Free and Open Source tool for Linux users to reduce and prevent repetitive strain injury (RSI)
+	pkgver = 3.7.91
+	pkgrel = 2
+	url = https://github.com/slgobinath/safeeyes
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = gettext
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = libnotify
+	depends = gtk4
+	depends = python-babel
+	depends = python-gobject
+	depends = python-packaging
+	depends = python-xlib
+	optdepends = python-pywayland: for Smart Pause plugin in Wayland
+	optdepends = xprintidle: for Smart Pause plugin in X11
+	optdepends = ffmpeg: For playing the audible bell
+	optdepends = python-croniter: for Health Stats plugin
+	optdepends = snixembed: For tray icon support in LXDE/MATE/WMs
+	source = git+https://github.com/slgobinath/safeeyes.git#tag=v3.7.91
+	sha1sums = SKIP
+
+pkgname = safeeyes

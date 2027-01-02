@@ -1,0 +1,18 @@
+pkgbase = obs-pipewire-audio-capture
+	pkgdesc = PipeWire audio capturing for OBS Studio
+	pkgver = 1.2.2
+	pkgrel = 2
+	url = https://github.com/dimtpap/obs-pipewire-audio-capture
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = cmake
+	makedepends = simde
+	depends = obs-studio
+	depends = wireplumber
+	optdepends = pipewire-pulse: record PulseAudio applications
+	optdepends = pipewire-jack: record JACK applications
+	optdepends = pipewire-alsa: record ALSA applications
+	source = obs-pipewire-audio-capture-1.2.2.tar.gz::https://github.com/dimtpap/obs-pipewire-audio-capture/archive/refs/tags/1.2.2.tar.gz
+	b2sums = 92a3ac37e14cc264420349d7da5f6ba5fe891baee588e5bb96dfd737e0847a7196ddbd96a65dfd840f6efd2e3de0db51f9cc4b5255e6447ab282d9bb1e7dc593
+
+pkgname = obs-pipewire-audio-capture

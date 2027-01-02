@@ -1,13 +1,14 @@
 # Maintainer: noctalia-dev <team@noctalia.dev>
 pkgname=noctalia-qs
 pkgver=0.0.12
-pkgrel=2
+pkgrel=3
 pkgdesc='Custom fork of Quickshell powering Noctalia Shell'
 arch=(x86_64 aarch64)
 url="https://github.com/noctalia-dev/noctalia-qs"
 license=('LGPL-3.0-only')
 depends=(
-    gcc-libs
+    libgcc
+    libstdc++
     glibc
     hicolor-icon-theme
     jemalloc

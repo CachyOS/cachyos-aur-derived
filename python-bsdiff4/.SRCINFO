@@ -1,0 +1,17 @@
+pkgbase = python-bsdiff4
+	pkgdesc = Binary diff and patch using the BSDIFF4-format
+	pkgver = 1.4.4
+	pkgrel = 1
+	url = https://github.com/ilanschnell/bsdiff4
+	arch = x86_64
+	license = BSD-3-Clause
+	license = BSD-Protection
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = python-bsdiff4-1.4.4.tar.gz::https://github.com/ilanschnell/bsdiff4/archive/1.4.4.tar.gz
+	sha512sums = cb6c008053808567283d012f948401551334eeaaa2a0b397d3465cbbebc6a7a96787f3c625955a7b6677102b252b31b6afe405f1e2f6e9da8228fd3fa7458e3d
+
+pkgname = python-bsdiff4

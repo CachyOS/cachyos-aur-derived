@@ -1,0 +1,3 @@
+[python-blake3]
+source = "pypi"
+pypi = "blake3"

@@ -1,10 +1,9 @@
 pkgbase = joplin
 	pkgdesc = A note taking and to-do application with synchronization capabilities
-	pkgver = 3.7.13
+	pkgver = 3.8.6
 	pkgrel = 1
 	url = https://joplinapp.org/
 	arch = x86_64
-	arch = aarch64
 	groups = joplin
 	license = AGPL-3.0-or-later
 	makedepends = npm
@@ -13,16 +12,16 @@ pkgbase = joplin
 	makedepends = python-setuptools
 	makedepends = libxcrypt-compat
 	makedepends = corepack
-	depends = electron41
-	depends = nodejs>20
+	depends = electron42
+	depends = nodejs>=22
 	depends = libvips
 	optdepends = libappindicator-gtk3: for tray icon
 	source = joplin-desktop.sh
 	source = joplin-desktop.desktop
-	source = joplin-3.7.13.tar.gz::https://github.com/laurent22/joplin/archive/v3.7.13.tar.gz
-	sha256sums = 9223cc816f8175ddaf8839f9357d2bd1c4831692504927c98d8e1eefa7df796e
-	sha256sums = f485c089904d91750d137d4413297676446e0068892cb08e20bee928bcac516c
-	sha256sums = ad309846ff4b8933b6501ac25b191f96c34e42c21e8c89f03332499a32deb746
+	source = joplin-3.8.6.tar.gz::https://github.com/laurent22/joplin/archive/v3.8.6.tar.gz
+	sha256sums = 3f87fe0167806c86495fab78483cce83d60262bc2289e5ff24a9a9039e8454b2
+	sha256sums = fb9a5185e3b523a5f52b0eeec6def781782ad0e6b64e5db13300396b835a55b4
+	sha256sums = 22ac68c9b0c594186911d8b34a7b34c3bb48065347b8f2d40d0f479a2857a200
 
 pkgname = joplin
 	pkgdesc = A note taking and to-do application with synchronization capabilities - CLI App
@@ -31,7 +30,7 @@ pkgname = joplin
 
 pkgname = joplin-desktop
 	pkgdesc = A note taking and to-do application with synchronization capabilities - Desktop
-	depends = electron41
+	depends = electron42
 	depends = nodejs
 	depends = libvips
 	optdepends = libappindicator-gtk3: for tray icon

@@ -1,7 +1,0 @@
-*
-!.gitignore
-!.SRCINFO
-!PKGBUILD
-
-
-!.nvchecker.toml

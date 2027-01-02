@@ -1,14 +1,15 @@
 pkgbase = imagewriter
 	pkgdesc = A graphical utility for writing raw disk images & hybrid isos to USB keys
-	pkgver = 1.10.1432200249.1d253d9.2.25
-	pkgrel = 1
+	pkgver = 1.10.1748706892.d72444b
+	pkgrel = 2
+	epoch = 1
 	url = https://github.com/openSUSE/imagewriter
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = hicolor-icon-theme
 	depends = qt5-base
 	depends = udisks2
-	source = https://download.opensuse.org/tumbleweed/repo/src-oss/src/imagewriter-1.10.1432200249.1d253d9-2.25.src.rpm
-	sha256sums = a09a2557df73e72f757c604a481ac52461c336681159e0e7eded8375bf109627
+	source = imagewriter-d72444b40cf68cfe18799525226c5bee10ac1bd5.tar.gz::https://github.com/openSUSE/imagewriter/archive/d72444b40cf68cfe18799525226c5bee10ac1bd5.tar.gz
+	sha256sums = 59deec2c9858ce744aea7e412971e08e00d5d9122e27421e6e36413e571693ce
 
 pkgname = imagewriter
