@@ -1,0 +1,61 @@
+# Maintainer: Taqieddin <https://github.com/taqialdean>
+#
+# FocusSensei — calm, contemporary focus timer for CachyOS / KDE Plasma.
+# Proposed package for CachyOS-PKGBUILDS (and reusable as-is in the AUR).
+#
+# Builds from the tagged upstream source archive. Runtime chimes are played by
+# pw-play / paplay / canberra-gtk-play / aplay (all optional); the application
+# itself has no hard dependency on an audio CLI.
+pkgname=focussensei
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="Calm, elegant focus timer for CachyOS and KDE Plasma, with idle-aware counting"
+arch=('x86_64')
+url="https://github.com/taqialdean/FocusSensei"
+license=('GPL-3.0-only')
+depends=(
+    'hicolor-icon-theme'
+    'kidletime'
+    'kstatusnotifieritem'
+    'kwindowsystem'
+    'qt6-base'
+    'qt6-svg'
+    'qt6-wayland'
+)
+makedepends=('gcc' 'make')
+optdepends=(
+    'pipewire-audio: play the bundled chimes through pw-play (recommended on CachyOS)'
+    'libpulse: fallback chime playback through paplay'
+    'libcanberra: fallback chime playback through canberra-gtk-play'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('5fe79efec2e118accfdd7833c7793477f8ee03a9a18b5bab4aeb38056808645a')
+
+build() {
+    cd "FocusSensei-$pkgver"
+    qmake6 focussensei.pro
+    make
+}
+
+package() {
+    cd "FocusSensei-$pkgver"
+
+    install -Dm0755 build/focussensei "$pkgdir/usr/bin/focussensei"
+    install -Dm0644 packaging/focussensei.desktop "$pkgdir/usr/share/applications/focussensei.desktop"
+
+    # Scalable and 256 px icons: used by the launcher, taskbar thumbnail,
+    # system tray item and desktop notifications.
+    install -Dm0644 resources/icons/focussensei.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/focussensei.svg"
+    install -Dm0644 resources/icons/focussensei.png \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/focussensei.png"
+
+    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+    install -Dm0644 THIRD_PARTY_NOTICES.md \
+        "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+    install -Dm0644 resources/fonts/OFL-Geist.txt \
+        "$pkgdir/usr/share/licenses/$pkgname/OFL-Geist.txt"
+    install -Dm0644 resources/fonts/OFL-GeistMono.txt \
+        "$pkgdir/usr/share/licenses/$pkgname/OFL-GeistMono.txt"
+}
