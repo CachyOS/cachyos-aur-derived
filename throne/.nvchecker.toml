@@ -1,3 +1,4 @@
 [throne]
-source = "git"
-git = "https://github.com/throneproj/Throne.git"
+source = "github"
+github = "throneproj/Throne"
+use_latest_release = true
